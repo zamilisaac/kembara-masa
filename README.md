@@ -5,7 +5,7 @@ Game aksi 3D untuk ulang kaji **Sejarah Tahun 6** (KSSR Semakan 2017). Pemain ia
 Main terus dalam pelayar, telefon atau komputer. Tiada pemasangan dan tiada akaun. Kemajuan disimpan dalam pelayar pemain sahaja.
 
 ## Kandungan
-19 tahap, 16 jenis permainan, meliputi Tajuk 10, 11 dan 12.
+32 game, meliputi Tajuk 10, 11 dan 12.
 
 ## Ubah kandungan
 Soalan dan teks ada dalam `src/data*.js`. Selepas mengubah, jalankan `python3 build.py`.
@@ -24,4 +24,26 @@ Setiap push ke `main` dideploy secara automatik.
 
 ## Liputan DSKP (KSSR Semakan 2017)
 
-Enam game dalam `src/mini3.js` menampung standard yang dahulu tertinggal: Pecah Halangan (10.1.1, 10.1.3, 10.1.4), Wau Matlamat (10.3.2), Gasing Pangkah (11.1.4, 11.1.5), Kanta Masa (11.1.1, 11.1.2, 11.3.3), Memancing Jasa (12.1.1 hingga 12.1.3), Cantum Ekonomi (12.2.3). Kad Ingatan kini ada 13 bendera dan lagu negeri (10.2.4). Belum ada: jata negeri.
+Fakta disemak dengan Buku Teks Sejarah Tahun 6 SK (DBP, 2021).
+
+| Standard | Game |
+|---|---|
+| 10.1.1, 10.1.3 | Gali Tokoh, Pecah Halangan |
+| 10.1.2 | Menara Sejarah, Potong Fakta MA63, Labirin Suara |
+| 10.1.4 | Pecah Halangan |
+| 10.2.1 | Peta Malaysia, Peti Jata (asal nama) |
+| 10.2.2, 10.2.3 | Kilang Gelaran, Meriam Pos, Kad Ingatan |
+| 10.2.4 | Kad Ingatan (bendera, lagu), Peti Jata (jata) |
+| 10.3.1, 10.3.3 | Tarik Tali, Ketuk Kebencian, Terbang Amalan |
+| 10.3.2 | Jambatan Prinsip, Wau Matlamat |
+| 11.1.1, 11.1.2 | Barisan Muhibah, Kanta Masa |
+| 11.1.3 | Pesta Muzik |
+| 11.1.4, 11.1.5 | Gasing Pangkah |
+| 11.2.1 hingga 11.2.4 | Larian Harmoni |
+| 11.3.1 hingga 11.3.3 | Rumah Terbuka, Sambung Cahaya, Kanta Masa |
+| 12.1.1 hingga 12.1.3 | Menara Pemimpin, Memancing Jasa |
+| 12.2.1 hingga 12.2.3 | Lombong Masa, Kilang Negara, Cantum Ekonomi |
+| 12.3.1 hingga 12.3.4 | Gelanggang Juara, Penalti Legenda |
+| 12.4.1 hingga 12.4.5 | Misi Dunia |
+
+Jata digambarkan melalui satu unsur utama, bukan lukisan jata penuh. Bagi Perak dan Selangor, game menggunakan tajuk lagu negeri.
