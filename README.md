@@ -21,3 +21,7 @@ Soalan dan teks ada dalam `src/data*.js`. Selepas mengubah, jalankan `python3 bu
 - Build output directory: `public`
 
 Setiap push ke `main` dideploy secara automatik.
+
+## Stesen Masa (mod utama)
+
+Pemain berjalan bebas di stesen 6 bilik, menyiapkan tugasan tangan rawak (`src/tasks.js`), membaiki sabotaj dan mencari penyamar yang bercakap fakta salah (`src/station.js`). 19 game lama ada dalam menu Arked.
