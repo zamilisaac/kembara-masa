@@ -1,5 +1,5 @@
 /* data untuk gaya yang dikongsi */
-const DT={4:{l:EVT.map(e=>[e[1],'',e[0]]),q:k=>k?'Selepas itu, apa berlaku?':'Apa berlaku paling awal?',id:i=>'e'+i},15:{l:PMS,q:k=>PMS[k][1]+': Perdana Menteri '+['pertama','kedua','ketiga','keempat','kelima','keenam','ketujuh','kelapan','kesembilan','kesepuluh'][k]+'?'},
+const DT={4:{l:LGK.map(e=>[e[1],'',e[0]]),q:k=>k?'Selepas itu, apa berlaku?':'Apa berlaku paling awal?',id:i=>'e'+LGK[i][2]},15:{l:PMS,q:k=>PMS[k][1]+': Perdana Menteri '+['pertama','kedua','ketiga','keempat','kelima','keenam','ketujuh','kelapan','kesembilan','kesepuluh'][k]+'?'},
 7:{s:GL,b:NG.map((s,i)=>[s[0],s[2],i]),mk:b=>{const o=ICON[b[2]]();o.scale.setScalar(.75);return o},q:b=>'Ketua negeri '+b[0].replace('Negeri ','N. ')+'?'},16:{s:SEK,b:BRG,mk:b=>ITEM[b[0]](),q:b=>b[0]+' sektor apa?'},11:{q:AMQ},18:{q:ORGQ}};
 const D=()=>DT[R.i];
 /* ---------- labirin ---------- */
