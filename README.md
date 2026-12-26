@@ -10,6 +10,9 @@ Main terus dalam pelayar, telefon atau komputer. Tiada pemasangan dan tiada akau
 ## Ubah kandungan
 Soalan dan teks ada dalam `src/data*.js`. Selepas mengubah, jalankan `python3 build.py`.
 
+## Rekod kemajuan
+`src/plus.js` simpan jawapan betul/salah (`S.ac`), fakta yang perlu diulang (`S.w`) dan masa main (`S.dy`) dalam pelayar pemain sahaja. Ia menghasilkan senarai "Ulang ini", laporan ibu bapa, peringatan rehat (`S.rm`, minit) dan butang dengar soalan. Dalam permainan mini, panggil `rt(soalan)` bila betul dan `wr(soalan, jawapan)` bila salah.
+
 ## Sumber
 - Sempadan negeri: [Natural Earth](https://www.naturalearthdata.com/) (domain awam)
 - 3D: [three.js](https://threejs.org/) r128 (MIT)
