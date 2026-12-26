@@ -19,7 +19,6 @@ tower:[110,58,SLEN,'triangle',[0,5,-2,7],['5...6.7.8...7...','6...5.6.7.......',
 belt:[128,55,MIN,'square',[0,0,3,-2],['5.5...7.5...4...','5.5...8.7...5...','7.7...9.8...7...','5.4.5.7.5.......']],
 sport:[140,62,PENT,'sawtooth',[0,5,7,5],['5.55..7.9...7...','8.88..7.5...7...','6.66..7.8.9.8.7.','7...9...5.......']],
 fly:[118,67,PENT,'triangle',[0,-3,5,7],['9.....7...5...7.','8.....7...5.....','7...8...9...7...','5...7...5.......']],
-stn:[106,57,MIN,'triangle',[0,-2,3,-4],['5...7.......5...','4...5.......7...','8.....7...5.....','7...5...4.......']],
 boss:[146,57,MIN,'sawtooth',[0,0,-2,-4],['5.55..7.5.4.5...','5.55..8.7.5.4...','4.44..6.4.3.4...','3.4.5.7.8.7.5.4.']],
 end:[128,60,PENT,'triangle',[0,5,7,0],['5.7.9.7.9...7...','8.9.8.7.5...7...','6.7.8.7.9.8.7.6.','7.8.9...5.......']]};
 const noiseBuf=c=>{const b=c.createBuffer(1,c.sampleRate*.5,c.sampleRate),d=b.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;return b};
@@ -60,6 +59,6 @@ const FX={
  tick(c,o,b,t){tone(c,o,'square',1100,t,.04,.05)},
  paper(c,o,b,t){hiss(c,o,b,t,.12,.14,'highpass',2600);hiss(c,o,b,t+.13,.16,.12,'highpass',3400)}};
 Object.assign(FX,{warp(c,o,b,t){hiss(c,o,b,t,.48,.2,'bandpass',300,2600);for(let i=0;i<4;i++)hiss(c,o,b,t+.4+i*.42,.48,.2+i*.05,'bandpass',500+i*400,3000+i*900);tone(c,o,'sawtooth',55,t,2.1,.12,440);tone(c,o,'sine',110,t,2.1,.2,1320);hiss(c,o,b,t+2.1,.5,.3,'lowpass',5000,300)},
- slow(c,o,b,t){tone(c,o,'sine',900,t,.9,.2,90);tone(c,o,'triangle',450,t,.9,.14,45)},rewind(c,o,b,t){for(let i=0;i<7;i++)tone(c,o,'triangle',300+i*130,t+i*.055,.07,.1,500+i*150)},alarm(c,o,b,t){for(let i=0;i<4;i++){tone(c,o,'square',760,t+i*.3,.14,.08);tone(c,o,'square',540,t+i*.3+.15,.14,.08)}},dial(c,o,b,t){for(let i=0;i<3;i++){hiss(c,o,b,t+i*.05,.03,.2,'highpass',2500);tone(c,o,'square',700-i*90,t+i*.05,.03,.06)}}});
+ slow(c,o,b,t){tone(c,o,'sine',900,t,.9,.2,90);tone(c,o,'triangle',450,t,.9,.14,45)},rewind(c,o,b,t){for(let i=0;i<7;i++)tone(c,o,'triangle',300+i*130,t+i*.055,.07,.1,500+i*150)},dial(c,o,b,t){for(let i=0;i<3;i++){hiss(c,o,b,t+i*.05,.03,.2,'highpass',2500);tone(c,o,'square',700-i*90,t+i*.05,.03,.06)}}});
 const sfx=n=>{if(ac&&vol&&ac.state=='running')FX[n](ac,sg,nb,ac.currentTime)};
 const duck=on=>{if(ac&&vol==2)mg.gain.setTargetAtTime(on?.35:.95,ac.currentTime,.1)};
