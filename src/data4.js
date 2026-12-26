@@ -1,14 +1,14 @@
 /* ===== setiap tahap satu gaya permainan ===== */
 Object.assign(LV[0],{when:'Angkat, bawa, satukan!'});Object.assign(LV[1],{when:'Pimpin mereka, jangan putus!'});
-Object.assign(LV[2],{mini:1,n:14,tgt:1500,boss:'',place:'Labirin Suara',goal:'Kutip suara Sabah dan Sarawak',when:'Jangan ambil suara negeri lain!'});
-Object.assign(LV[3],{mini:1,n:20,boss:'',place:'Potong Fakta MA63',goal:'Leret fakta yang betul',when:'Potong yang betul sahaja!'});
+Object.assign(LV[2],{mini:1,n:14,tgt:1200,boss:'',place:'Labirin Suara',goal:'Kutip suara Sabah dan Sarawak',when:'Jangan ambil suara negeri lain!'});
+Object.assign(LV[3],{mini:1,n:16,boss:'',place:'Potong Fakta MA63',goal:'Leret fakta yang betul',when:'Potong yang betul sahaja!'});
 Object.assign(LV[4],{mini:1,n:9,boss:'',seq:0,place:'Menara Sejarah',goal:'Susun peristiwa',when:'Ketik untuk jatuhkan blok'});
-Object.assign(LV[6],{mini:1,n:13,boss:'',place:'Meriam Pos',goal:'Tembak ke negeri betul',when:'Seret sasaran, lepas untuk tembak'});
-Object.assign(LV[7],{mini:1,n:16,boss:'',place:'Kilang Gelaran',goal:'Hantar ke gelaran betul',when:'Siapa ketua negeri ini?'});
-Object.assign(LV[8],{mini:1,n:12,boss:'',place:'Kad Ingatan',goal:'Cari pasangan',when:'Bendera dan bandar diraja'});
-Object.assign(LV[9],{mini:1,n:24,boss:'',place:'Ketuk Kebencian',goal:'Ketuk yang memecahkan kita',when:'Jangan ketuk yang baik!'});
-Object.assign(LV[10],{mini:1,n:15,boss:'',seq:0,place:'Jambatan Prinsip',goal:'Lompat ikut urutan',when:'Kaca salah akan pecah!'});
-Object.assign(LV[11],{mini:1,n:10,boss:'',place:'Terbang Amalan',goal:'Pilih prinsip betul',when:'Terbang menembusi gelung'});
+Object.assign(LV[6],{mini:1,n:11,boss:'',place:'Meriam Pos',goal:'Tembak ke negeri betul',when:'Seret sasaran, lepas untuk tembak'});
+Object.assign(LV[7],{mini:1,n:13,boss:'',place:'Kilang Gelaran',goal:'Hantar ke gelaran betul',when:'Siapa ketua negeri ini?'});
+Object.assign(LV[8],{mini:1,n:10,boss:'',place:'Kad Ingatan',goal:'Cari pasangan',when:'Bendera dan bandar diraja'});
+Object.assign(LV[9],{mini:1,n:19,boss:'',place:'Ketuk Kebencian',goal:'Ketuk yang memecahkan kita',when:'Jangan ketuk yang baik!'});
+Object.assign(LV[10],{mini:1,n:12,boss:'',seq:0,place:'Jambatan Prinsip',goal:'Lompat ikut urutan',when:'Kaca salah akan pecah!'});
+Object.assign(LV[11],{mini:1,n:8,boss:'',place:'Terbang Amalan',goal:'Pilih prinsip betul',when:'Terbang menembusi gelung'});
 const MAF=[['Britain','Tanah Melayu','Sabah','Sarawak','Singapura','London','9 Julai 1963','MA63'],['Brunei','Indonesia','Filipina','Thailand','Kuching','31 Ogos 1957','Jepun']];
 const WHK=[['Benci','Fitnah','Bergaduh','Curiga','Menghina','Dendam'],['Hormat','Tolong','Maaf','Kongsi','Senyum','Bersatu']];
 const AMQ=[['Berdoa atau sembahyang',0],['Amalkan ajaran agama',0],['Tegak semasa Negaraku',1],['Pertahankan negara',1],['Hormati hak dalam Perlembagaan',2],['Patuhi Perlembagaan',2],['Berhenti di lampu merah',3],['Tidak mencuri',3],['Bercakap sopan',4],['Tidak mengejek kawan',4]].map(([t,a])=>[t,PR5[a],...shuf(PR5.filter((_,i)=>i!=a)).slice(0,2)]);
@@ -26,10 +26,10 @@ const TGS=[['Nasihati Yang di-Pertuan Agong','Pengerusi mesyuarat menteri','Cada
 const EKO=[['Getah','Hasil awal negara'],['Kelapa sawit','Pertanian dipelbagaikan'],['Petroleum','PETRONAS, 1974'],['Kereta','Kereta nasional, 1985'],['Elektronik','Eksport utama negara'],['KLIA','Lapangan terbang, 1998'],['Menara Berkembar','Kebanggaan negara']];
 LV.push(
 {ch:0,w:4,bm:0,mini:1,solo:1,boss:'',place:'Pecah Halangan',when:'Pantulkan bola, tangkap bintang sebab',goal:'Pecahkan cabaran',n:9,date:'MALAYSIA TERBENTUK',fact:'Pemimpin bermuafakat, semua cabaran diatasi',say:'Malaysia dibentuk supaya negara selamat, kaum seimbang, cepat merdeka dan ekonomi maju. Pemimpin bermuafakat mengatasi cabaran.',q:[]},
-{ch:2,w:7,bm:0,mini:1,boss:'',place:'Wau Matlamat',when:'Ketik untuk naik, elak ribut',goal:'5 matlamat Rukun Negara',n:10,date:'5 MATLAMAT',fact:'Bersatu, demokratik, adil, liberal, progresif',say:'Rukun Negara ada lima matlamat. Masyarakat yang bersatu padu, demokratik, adil, liberal dan progresif.',q:[]},
-{ch:3,w:5,bm:0,mini:1,boss:'',place:'Gasing Pangkah',when:'Tarik ke belakang, kemudian lepas',goal:'Permainan dan cerita rakyat',n:8,date:'WARISAN KITA',fact:'Permainan dan cerita rakyat semua kaum',say:'Permainan tradisional dan cerita rakyat ialah warisan semua kaum di Malaysia.',q:[]},
+{ch:2,w:7,bm:0,mini:1,boss:'',place:'Wau Matlamat',when:'Ketik untuk naik, elak ribut',goal:'5 matlamat Rukun Negara',n:8,date:'5 MATLAMAT',fact:'Bersatu, demokratik, adil, liberal, progresif',say:'Rukun Negara ada lima matlamat. Masyarakat yang bersatu padu, demokratik, adil, liberal dan progresif.',q:[]},
+{ch:3,w:5,bm:0,mini:1,boss:'',place:'Gasing Pangkah',when:'Tarik ke belakang, kemudian lepas',goal:'Permainan dan cerita rakyat',n:7,date:'WARISAN KITA',fact:'Permainan dan cerita rakyat semua kaum',say:'Permainan tradisional dan cerita rakyat ialah warisan semua kaum di Malaysia.',q:[]},
 {ch:3,w:6,bm:0,mini:1,boss:'',place:'Kanta Masa',when:'Seret kanta, ketik benda dahulu',goal:'Dahulu dan kini',n:11,date:'DAHULU DAN KINI',fact:'Cara berubah, kemeriahan kekal',say:'Cara menyambut perayaan dan mencari rezeki telah berubah, tetapi kemeriahan dan perpaduan kekal.',q:[]},
-{ch:4,w:0,bm:0,mini:1,boss:'',place:'Memancing Jasa',when:'Seret bot, ketik untuk jatuhkan kail',goal:'Jasa Perdana Menteri',n:12,date:'JASA PEMIMPIN',fact:'Setiap Perdana Menteri ada sumbangan',say:'Setiap Perdana Menteri menyumbang kepada pembangunan negara. Kita hargai jasa mereka.',q:[]},
+{ch:4,w:0,bm:0,mini:1,boss:'',place:'Memancing Jasa',when:'Seret bot, ketik untuk jatuhkan kail',goal:'Jasa Perdana Menteri',n:11,date:'JASA PEMIMPIN',fact:'Setiap Perdana Menteri ada sumbangan',say:'Setiap Perdana Menteri menyumbang kepada pembangunan negara. Kita hargai jasa mereka.',q:[]},
 {ch:4,w:5,bm:0,mini:1,boss:'',place:'Cantum Ekonomi',when:'Leret untuk cantum dua yang sama',goal:'Dari getah ke menara',n:6,date:'PENCAPAIAN EKONOMI',fact:'Dari pertanian ke negara perindustrian',say:'Ekonomi Malaysia bermula dengan getah dan bijih timah, kemudian maju dengan petroleum, kereta nasional, elektronik, K L I A dan Menara Berkembar.',q:[]});
 WHK[0].push('Tinggal berasingan','Jurang ekonomi');WHK[1].push('Bertolak ansur','Muafakat');LV[9].when='13 Mei 1969: perpaduan lemah. Satukan semula!';
 SPQ.push(['Contohi semangat Mokhtar Dahari?','Rajin berlatih','Cepat mengalah','Main tipu']);RUNQ.push(['Kasut di masjid dan kuil?','Tanggalkan di luar','Pakai sahaja','Sembunyikan']);
