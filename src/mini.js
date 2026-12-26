@@ -8,7 +8,7 @@ function mFin(){const l=LV[R.i],i=R.i,nw=R.sc2>(S.hs[i]||0),sc=R.sc2;if(nw)S.hs[
 function miniGo(i,dq){
  S.lv=i;save();clear();setWorld(LV[i].w);setHero();setPet();const m=MINI[i];W.visible=!m.solo;$('bH').hidden=false;$('goal').hidden=false;$('big').style.top='28%';bot('');$('ui').className='';
  R={ph:'mini',i,t:0,k:0,n:dq?Math.ceil(LV[i].n/2):LV[i].n,h:3+S.up.heart,cb:0,sc2:0,err:0,pw:0,carry:[],coins:[],items:[],pads:[],bombs:[],roll:[],dq,tgt:LV[i].tgt?LV[i].tgt/(dq?2:1):0};X=0;Z=8;vx=vz=0;inv=0;slow=0;snap=true;H.rotation.set(0,0,0);H.visible=true;
- m.start();charge(0);coinUI();mUI();$('q').innerHTML='';big(LV[i].place,LV[i].when);say(LV[i].when);R.bigT=2.1;beep(392,523,659);if(!S.clr[i]){bot(`<div class="w">${LV[i].when}</div>`);later2(9,()=>bot(''))}}
+ $('q').innerHTML='';m.start();charge(0);coinUI();mUI();big(LV[i].place,LV[i].when);say(LV[i].when);R.bigT=2.1;beep(392,523,659);if(!S.clr[i]){bot(`<div class="w">${LV[i].when}</div>`);later2(9,()=>bot(''))}}
 /* sentuhan: ketik dan leret */
 let gs=null;cv.addEventListener('pointerdown',e=>{gs={x:e.clientX,y:e.clientY,d:0,t:performance.now()};if(R.ph=='mini'&&M().down&&!R.over)M().down(e.clientX/innerWidth,e.clientY/innerHeight)});
 cv.addEventListener('pointermove',e=>{if(!gs||R.ph!='mini'||R.over||gs.d)return;const a=e.clientX-gs.x,b=e.clientY-gs.y;if(Math.hypot(a,b)>34&&M().swipe){gs.d=1;Math.abs(a)>Math.abs(b)?M().swipe(Math.sign(a),0):M().swipe(0,Math.sign(b))}});
