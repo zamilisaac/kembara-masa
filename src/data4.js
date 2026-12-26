@@ -1,6 +1,6 @@
 /* ===== setiap tahap satu gaya permainan ===== */
 Object.assign(LV[0],{when:'Angkat, bawa, satukan!'});Object.assign(LV[1],{when:'Pimpin mereka, jangan putus!'});
-Object.assign(LV[2],{mini:1,n:14,boss:'',place:'Labirin Suara',goal:'Kutip suara Sabah dan Sarawak',when:'Jangan ambil suara negeri lain!'});
+Object.assign(LV[2],{mini:1,n:14,tgt:1500,boss:'',place:'Labirin Suara',goal:'Kutip suara Sabah dan Sarawak',when:'Jangan ambil suara negeri lain!'});
 Object.assign(LV[3],{mini:1,n:20,boss:'',place:'Potong Fakta MA63',goal:'Leret fakta yang betul',when:'Potong yang betul sahaja!'});
 Object.assign(LV[4],{mini:1,n:6,boss:'',seq:0,place:'Menara Sejarah',goal:'Susun peristiwa',when:'Ketik untuk jatuhkan blok'});
 Object.assign(LV[6],{mini:1,n:13,boss:'',place:'Meriam Pos',goal:'Tembak ke negeri betul',when:'Seret sasaran, lepas untuk tembak'});

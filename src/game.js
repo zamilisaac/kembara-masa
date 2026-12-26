@@ -223,7 +223,7 @@ title();requestAnimationFrame(loop);
 }
 function start(d){
  let o=d&&d.st;if(!o)try{o=JSON.parse(localStorage.getItem('kembara1963'))}catch(e){}
- if(o&&o.hero>1)o.hero=1;if(o&&o.v==3){S={...fresh(),...o};if(!o.clr){for(let j=0;j<(o.done?5:o.max||0);j++)S.clr[j]=1;S.hp=o.max||o.done||o.coin?1:0}}else if(o&&o.v==2&&o.sc!=null)S={...fresh(),hero:o.hero||0,hp:1,clr:Object.fromEntries(Array.from({length:o.sc},(_,j)=>[j,1])),coin:Math.round((o.coin||0)/5)};
+ if(o&&o.hero>1)o.hero=1;if(o&&o.v==3){S={...fresh(),...o};if(S.hs[2]>2300)S.hs[2]=0;if(!o.clr){for(let j=0;j<(o.done?5:o.max||0);j++)S.clr[j]=1;S.hp=o.max||o.done||o.coin?1:0}}else if(o&&o.v==2&&o.sc!=null)S={...fresh(),hero:o.hero||0,hp:1,clr:Object.fromEntries(Array.from({length:o.sc},(_,j)=>[j,1])),coin:Math.round((o.coin||0)/5)};
  const go=()=>{try{init3()}catch(e){console.error(e);$('goal').textContent='Peranti ini tidak dapat memaparkan 3D.'}};
  try{speechSynthesis.getVoices()}catch(e){}
  Promise.race([document.fonts?document.fonts.load('40px "Titan One"'):0,new Promise(r=>setTimeout(r,1500))]).catch(()=>0).then(go)}
