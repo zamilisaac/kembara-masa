@@ -107,3 +107,7 @@ Isi nota ada dalam `src/nota.js` (Tahun 6) dan `src5/nota.js` (Tahun 5): `[gamba
 ## Hadiah datang dan trivia
 
 `src/hadiah.js`: hadiah harian (kitaran 7 hari), peti mingguan dengan warna beg baharu, dan satu trivia sehari (28 soalan). Simpanan `kembaraHadiah` dikongsi oleh Tahun 5 dan 6. Kiraan ialah jumlah hari datang, bukan hari berturut-turut, supaya anak tidak rasa dihukum apabila terlepas sehari.
+
+### Lapan ragam jelajah
+
+`src/ragam.js` memberi lapan cara mengenal fakta (jalan, gelap, belayar, kamera, puzzle, belon, tv, dinding), setiap satu dengan tiga suasana. `aturR()` membahagikannya supaya dua level berturut-turut tidak sama. `TERUS` dalam fail nota menyenaraikan level yang terus ke permainan, dan `LAIN` mengelakkan ragam yang serupa dengan permainannya.

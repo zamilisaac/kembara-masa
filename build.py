@@ -20,7 +20,7 @@ def tahun6():
     head = (s("head.html")
             .replace("/*DATA2*/", s("rasmi.js") + s("data2.js").replace("/*DATA3*/", s("data3.js") + s("data4.js") + s("data5.js")))
             .replace("/*AUDIO*/", s("audio.js")))
-    game = s("game.js").replace("/*LV2*/", "".join(map(s, ["lv2.js", "art.js", "hub.js", "mini.js", "mini2.js", "mini3.js", "mini4.js", "plus.js", "hadiah.js", "ajar.js", "jelajah.js", "nota.js"])))
+    game = s("game.js").replace("/*LV2*/", "".join(map(s, ["lv2.js", "art.js", "hub.js", "mini.js", "mini2.js", "mini3.js", "mini4.js", "plus.js", "hadiah.js", "ajar.js", "jelajah.js", "ragam.js", "nota.js"])))
     return head + s("engine3d.js") + game
 
 def tahun5():
@@ -44,7 +44,7 @@ def tahun5():
     m3 = s("mini3.js"); i = m3.index("const atP="); m3 = m3[i:m3.index("/* ---------- pecah halangan")]
     m4 = s("mini4.js"); i = m4.index("const bar=("); m4 = m4[i:m4.index("\n", i) + 1]
     plus = cut(s("plus.js"), "const OPT={", "function dengar()")
-    body = "".join([lv2, art, hub, mini, m3, m4] + [s5(n) for n in ["kit.js", "g6.js", "g7.js", "g8.js", "g9.js", "daftar.js"]] + [plus, s("hadiah.js"), s("ajar.js"), s("jelajah.js"), s5("nota.js")])
+    body = "".join([lv2, art, hub, mini, m3, m4] + [s5(n) for n in ["kit.js", "g6.js", "g7.js", "g8.js", "g9.js", "daftar.js"]] + [plus, s("hadiah.js"), s("ajar.js"), s("jelajah.js"), s("ragam.js"), s5("nota.js")])
     game = s("game.js")
     game = cut(game, "const ledM=", "/*LV2*/", "const MS=[];\n")
     game = rep(game, key, ("[i];\n (i==5?", "[i]||['palm','palm','bush','pot'];\n (i==5?"),

@@ -158,7 +158,7 @@ const walk=(r,t,on)=>{const u=r.userData,k=on?Math.sin(t*13)*.85:0,b=calm?0:Math
 const turn=(o,a,k)=>{let d=(a-o.rotation.y)%(2*Math.PI);if(d>Math.PI)d-=2*Math.PI;if(d<-Math.PI)d+=2*Math.PI;o.rotation.y+=d*k};
 const cp=new V.Vector3(),cl=new V.Vector3(),tp=new V.Vector3(),tl=new V.Vector3();
 function tick(dt){
- R.t+=dt;const p=R.ph,t=R.t,play=p=='mission'||p=='boss'||p=='jl'||p=='mini'&&!!MINI[R.i].walk&&!R.over;
+ R.t+=dt;const p=R.ph,t=R.t,play=p=='mission'||p=='boss'||p=='jl'&&!R.mj||p=='mini'&&!!MINI[R.i].walk&&!R.over;
  if(p=='warp')warpTick(dt,t);if(p=='title')hubTick(dt,t);if(R.slowT>0&&(R.slowT-=dt)<=0)$('ui').className=(LV[R.i].ch==0||R.i==9)&&p!='mini'?'old':'';if(H.userData.mt>0&&(H.userData.mt-=dt)<=0)mood('n',0);if(H.userData.pk)H.userData.pk.m.rotation.z=-t*3;
  if(R.bigT>0&&(R.bigT-=dt)<=0)big('');
  if(R.wait>0&&(R.wait-=dt)<=0){const f=R.next;R.next=null;f&&f()}
@@ -180,7 +180,7 @@ function tick(dt){
   else R.pads.forEach(q=>{if(q.fall)q.g.position.y-=dt*4});
   if(R.star){const s=R.star;s.t+=dt*2;s.s.position.set(s.x*(1-s.t),2+Math.sin(s.t*3.1)*2.5,s.z*(1-s.t)+1.5*s.t);if(s.t>=1){sfx('boom');beep(784,1047);burst(0,3,1.5);shake=.25;Mg.remove(s.s);R.star=null}}}
  if(R.grow)R.grow.forEach(q=>{const v=q[0].scale.x+(q[1]-q[0].scale.x)*Math.min(1,dt*8);q[0].scale.setScalar(v);q[0].rotation.y=calm?0:Math.sin(t*.9+q[1]*9)*.5});if(R.item)R.item.rotation.y+=calm?0:dt*.8;
- if(PET){const pl=p=='mission'||p=='boss'||p=='stamp'||p=='jl',k=R.sc||1;PET.visible=p!='album'&&p!='mini'&&!(p=='stamp'&&LV[R.i].mini)&&p!='warp'&&!(R.land>0);let a=pl?X-Math.sin(H.rotation.y)*1.5*k+.5*k:p=='shop'?1.9:(S.hero?3.3:-3.3),b=pl?Z-Math.cos(H.rotation.y)*1.5*k+.4*k:p=='shop'?7.6:6.4;const q=PET.position,da=a-q.x,db=b-q.z,dd=Math.hypot(da,db),mvp=pl&&dd>.25;if(!pl||dd>9){q.x=a;q.z=b}else{q.x+=da*Math.min(1,dt*5);q.z+=db*Math.min(1,dt*5)}q.y=(R.map?.42:0)+(calm?0:S.pet=='enggang'?(mvp?.9+Math.sin(t*9)*.12:Math.abs(Math.sin(t*2))*.08):mvp?Math.abs(Math.sin(t*14))*.22*k:0);PET.scale.setScalar(.8*k);if(mvp)turn(PET,Math.atan2(da,db),.2);else if(!pl)PET.rotation.y=S.hero?-.35:.35;if(S.pet=='enggang')PET.children.forEach(c=>{if(c.name=='w')c.rotation.z=(c.position.x>0?1:-1)*(mvp?.5+Math.sin(t*18)*.7:0)})}
+ if(PET){const pl=p=='mission'||p=='boss'||p=='stamp'||p=='jl',k=R.sc||1;PET.visible=p!='album'&&p!='mini'&&!(p=='jl'&&R.mj)&&!(p=='stamp'&&LV[R.i].mini)&&p!='warp'&&!(R.land>0);let a=pl?X-Math.sin(H.rotation.y)*1.5*k+.5*k:p=='shop'?1.9:(S.hero?3.3:-3.3),b=pl?Z-Math.cos(H.rotation.y)*1.5*k+.4*k:p=='shop'?7.6:6.4;const q=PET.position,da=a-q.x,db=b-q.z,dd=Math.hypot(da,db),mvp=pl&&dd>.25;if(!pl||dd>9){q.x=a;q.z=b}else{q.x+=da*Math.min(1,dt*5);q.z+=db*Math.min(1,dt*5)}q.y=(R.map?.42:0)+(calm?0:S.pet=='enggang'?(mvp?.9+Math.sin(t*9)*.12:Math.abs(Math.sin(t*2))*.08):mvp?Math.abs(Math.sin(t*14))*.22*k:0);PET.scale.setScalar(.8*k);if(mvp)turn(PET,Math.atan2(da,db),.2);else if(!pl)PET.rotation.y=S.hero?-.35:.35;if(S.pet=='enggang')PET.children.forEach(c=>{if(c.name=='w')c.rotation.z=(c.position.x>0?1:-1)*(mvp?.5+Math.sin(t*18)*.7:0)})}
  if(R.fly)R.fly.forEach(f=>f.position.y=Math.min(5,f.position.y+dt*3));
  /* wira */
  const mv=play&&Math.hypot(vx,vz)>.6;if(mv&&(R.ft=(R.ft||0)-dt)<0){R.ft=.24;sfx('step')}if(p=='boss'&&R.pads.length&&!R.lock&&R.tm<5&&Math.ceil(R.tm*2)!=R.tk){R.tk=Math.ceil(R.tm*2);sfx('tick')}setHeroPose(p,t,dt,mv);
@@ -210,6 +210,7 @@ function tick(dt){
  else{const d=wd(12.5,16.5,24);tp.set(lim(X),d*.6,Z*.72+1+d*.76);tl.set(lim(X),1,Z*.72+(cam.aspect<.8?-1.6:0))}
  $('joy').style.visibility=p=='mini'&&!MINI[R.i].walk&&![MBAD,MFLY,MCANNON,MMAZE].includes(MINI[R.i])?'hidden':'';const ck=snap?1:Math.min(1,dt*6);snap=false;cp.lerp(tp,ck);cl.lerp(tl,ck);cam.position.copy(cp);if(shake>0&&!calm){cam.position.x+=(Math.random()-.5)*shake;cam.position.y+=(Math.random()-.5)*shake}cam.lookAt(cl);dome.position.copy(cp);sun.position.set(cl.x-13,22,20);sun.target.position.set(cl.x,0,4);sun.target.updateMatrixWorld()}
 function setHeroPose(p,t,dt,mv){
+ if(p=='jl'&&R.mj){if(MJ[R.mj].pose)MJ[R.mj].pose(dt,t);else H.visible=false;return}
  if(p=='mini'||p=='stamp'&&LV[R.i].mini){H.scale.setScalar(.45);H.rotation.x=0;H.rotation.z=0;if(p=='mini'||!MINI[R.i].walk)MINI[R.i].pose(dt,t,mv);return}
  H.scale.setScalar(.45*(R.sc||1));if(p=='album'){H.visible=false;return}
  H.visible=!(inv>0&&(p=='mission'||p=='boss')&&Math.sin(inv*30)>.55&&R.t>1.5);
