@@ -54,6 +54,7 @@ button svg,.chip svg{vertical-align:-.28em}
 @media(max-height:480px){#ui:not(.menu) #q{font-size:24px}#ui:not(.menu) #bot .w{font-size:17px}#pw{width:72px;height:72px;bottom:14px}}
 @media(min-width:600px) and (max-height:480px){.menu #bot{left:auto;right:64px;bottom:6px;width:min(52%,400px)}.menu #big{right:auto;width:36%;left:8px;top:2%!important}.menu .con{padding:6px 10px 8px;gap:5px}}
 #bot.dim .w{visibility:hidden}
+#bY{position:absolute;top:10px;left:10px;min-height:48px;z-index:2;padding:4px 8px 6px;font-size:14px;line-height:1.1;background:linear-gradient(#0f5563,#083039);color:#fff;border-color:var(--br);box-shadow:0 3px 0 var(--bd)}#bY::after{content:'Tukar';display:block;font-size:12px;color:#8ff5f5}
 #bL{position:absolute;right:16px;bottom:18px;width:60px;min-height:60px;padding:0;border-radius:50%;display:grid;place-items:center;background:linear-gradient(#0f5563,#083039);border-color:var(--br);box-shadow:0 4px 0 var(--bd),0 6px 12px #0005}
 #pw:not([hidden])~#bL{bottom:124px;right:28px}
 #ts{position:absolute;left:12px;right:88px;bottom:18px;margin:0 auto;width:fit-content;max-width:520px;padding:8px 16px 10px;border-radius:14px;color:#12292d;font-size:19px;line-height:1.15;text-align:center;box-shadow:0 4px 0 #0006}#pw:not([hidden])~#ts{right:114px}
@@ -77,7 +78,7 @@ button svg,.chip svg{vertical-align:-.28em}
 <body>
 <div id="st"><canvas id="cv" tabindex="0" aria-label="Dunia permainan 3D. Seret atau guna anak panah untuk berlari."></canvas>
 <div id="ui"><div id="fl"></div><div class="top"><div class="chip" id="goal" aria-live="polite">Mesin masa sedang dihidupkan</div><span class="sp"></span><div class="chip" id="coin" hidden></div><button id="bS" aria-label="Muzik dan kesan bunyi. Tekan untuk tutup muzik"></button><button id="bH" aria-label="Ke menu" hidden></button></div>
-<div id="q" aria-live="assertive"></div><div id="big" aria-live="polite"></div><div id="bot"></div><button id="pw" aria-label="Perlahankan masa" hidden></button><button id="bL" aria-label="Dengar soalan" hidden></button><div id="ts" aria-live="polite" hidden></div><div id="joy" hidden><i></i></div><div id="pz" role="dialog" aria-modal="true" hidden></div></div></div>
+<button id="bY" aria-label="Tukar tahun" hidden>Tahun 6</button><div id="q" aria-live="assertive"></div><div id="big" aria-live="polite"></div><div id="bot"></div><button id="pw" aria-label="Perlahankan masa" hidden></button><button id="bL" aria-label="Dengar soalan" hidden></button><div id="ts" aria-live="polite" hidden></div><div id="joy" hidden><i></i></div><div id="pz" role="dialog" aria-modal="true" hidden></div></div></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
 {
@@ -100,7 +101,7 @@ const UPS={laju:['Kasut','lari laju'],pen:['Magnet','tarik syiling'],heart:['Per
 const shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
 /*DATA2*/
 const $=i=>document.getElementById(i),fresh=()=>({v:3,lv:0,max:0,hero:0,coin:0,up:{laju:0,pen:0,heart:0,lens:0},ok:0,ask:0,miss:{},done:0,clr:{},hp:0,st:{},al:{},pet:'',day:{d:'',n:0},hs:{},ac:{},w:{},dy:{},rm:20});
-let S=fresh(),ac,R={ph:'title',t:0};
+let S=fresh(),ac,R={ph:'title',t:0};const RI={},rasmi=()=>Promise.all(Object.entries(RSM).map(([k,u])=>{const i=new Image();i.src=u;return i.decode().then(()=>{RI[k]=i})})).catch(()=>0);
 const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const save=()=>{try{localStorage.setItem('kembara1963',JSON.stringify(S))}catch(e){}};
 /*AUDIO*/

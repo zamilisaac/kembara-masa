@@ -1,0 +1,4 @@
+function end(ch){U.k=0;
+ clear();setWorld(5);R={ph:'end',t:0};snap=true;[1].forEach(k=>{const o=hero((S.hero+k)%2);guest.push(o);scene.add(o)});$('q').innerHTML='';coinUI();const cl=CH[ch].l,r=cl.reduce((a,i)=>a+(S.st[i]||0),0)/cl.length,n=r>=2.6?3:r>=1.7?2:1,m=['Warisan kita terpelihara!','Merdeka!','Daulat Tuanku!','Bersekutu Bertambah Mutu!'][ch];$('ui').className='';$('goal').hidden=false;goal('Misi selesai');sfx('win');$('big').style.top='11%';big([1,2,3].map(k=>ic(n>=k?'st1':'st0',76)).join(''),m);say(m);
+ bot(`<div class="con">${rvH()}<div class="era">${['Terangkan waadat kepada seseorang!','Sebut 5 wira tanpa melihat!','Sebut 5 langkah pertabalan!','Terangkan 5 warna dan lambang bendera!'][ch]}</div><button data-a="n" class="jump"><span>Makmal masa</span></button></div>`,{n:title,...rvF()});rehat()}
+

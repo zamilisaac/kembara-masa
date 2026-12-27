@@ -27,9 +27,9 @@ function dengar(){if(!qz()||PZ)return;const c=$('q').cloneNode(true);c.querySele
  pz(`<div class="con"><div class="dq">${esc(q)}</div>${o.length?`<ul>${o.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}<div class="two"><button data-a="s">${ic('sfx',26)} Dengar lagi</button><button data-a="x" class="jump"><span>Sambung main</span></button></div><p class="nv" ${voz()?'hidden':''}>Telefon ini tiada suara Bahasa Melayu.</p></div>`,{s:()=>speak(t),x:unpz});speak(t)}
 $('bL').innerHTML=ic('sfx',30);$('bL').onclick=dengar;
 /* masa main dan rehat */
-let SES=0,svT=0;
-const clockT=d=>{if(d>300){SES=0;return}if(document.hidden||PZ||R.ph=='title')return;d=Math.min(d,1);SES+=d;const t=today();S.dy[t]=(S.dy[t]||0)+d;if((svT+=d)>15){svT=0;const k=Object.keys(S.dy);while(k.length>14)delete S.dy[k.shift()];save()}};
-function rehat(){if(!S.rm||SES<S.rm*60||PZ)return;const go=()=>{SES=0;unpz()};
+let SES=0,svT=0;try{const o=JSON.parse(localStorage.getItem('kembaraRehat'));if(o&&Date.now()-o.t<3e5)SES=o.s}catch(e){}
+const clockT=d=>{if(d>300){SES=0;return}if(document.hidden||PZ||R.ph=='title')return;d=Math.min(d,1);SES+=d;const t=today();S.dy[t]=(S.dy[t]||0)+d;if((svT+=d)>15){svT=0;const k=Object.keys(S.dy);while(k.length>14)delete S.dy[k.shift()];save();try{localStorage.setItem('kembaraRehat',JSON.stringify({s:SES,t:Date.now()}))}catch(e){}}};
+function rehat(){if(!S.rm||SES<S.rm*60||PZ)return;const go=()=>{SES=0;try{localStorage.removeItem('kembaraRehat')}catch(e){}unpz()};
  pz(`<div class="con"><div class="dq">Masa rehat!</div><p>Kamu dah main ${Math.round(SES/60)} minit. Bangun, minum air dan pandang jauh dari skrin.</p><button data-a="r" class="jump"><span>Rehat 5 minit</span></button><button data-a="x">Sambung main</button></div>`,{x:go,r(){let n=300;const end=Date.now()+3e5;SES=0;if(ac)ac.suspend();const f=()=>{n=Math.max(0,Math.round((end-Date.now())/1000));const e=$('rc');if(!e)return;e.textContent=(n/60|0)+':'+String(n%60).padStart(2,'0');if(!n){clearInterval(rsI);if(ac)ac.resume();sfx('win');$('rh').textContent='Dah segar? Jom sambung!'}};
   pz(`<div class="con"><div class="dq" id="rh">Rehatkan mata</div><div class="rc" id="rc">5:00</div><button data-a="x">Sambung main</button></div>`,{x:go},'rs');clearInterval(rsI);rsI=setInterval(f,500)}},'rs')}
 /* laporan ibu bapa */

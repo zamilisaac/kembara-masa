@@ -32,7 +32,7 @@ const later=(t,f)=>{R.wait=t;R.next=f};
 function title(){
  try{speechSynthesis.cancel()}catch(e){}
  if(!WC.hub)hub();R={ph:'title',t:0};clear();setWorld('hub');W.visible=true;setHero();setPet();[1].forEach(k=>{const o=hero((S.hero+k)%2);guest.push(o);scene.add(o)});litPips();
- $('ui').className='menu';$('goal').hidden=true;$('pw').hidden=true;coinUI();$('q').innerHTML='';big('');$('big').style.top='6px';$('big').innerHTML=LOGO;$('bH').hidden=true;snap=true;
+ $('ui').className='menu';$('goal').hidden=true;$('pw').hidden=true;coinUI();$('q').innerHTML='';big('');$('big').style.top='6px';$('big').innerHTML=LOGO;$('bH').hidden=true;$('bY').hidden=false;snap=true;
  if(!S.hp){if(HB.cur!=0)showIsle(0);const pick=h=>{S=fresh();S.hero=h;S.hp=1;save();sfx('up');title()};return bot(`<div class="con"><div class="era"><span>Maharaja Lupa pecahkan Jam Malaysia!</span><br>Kutip ${ST.length} serpihan masa yang hilang.</div><div class="dock" style="grid-template-columns:1fr 1fr"><button data-a="0" style="min-height:72px">${ic('kid',34)}<i style="font-size:19px">Lelaki</i></button><button data-a="1" style="min-height:72px">${ic('kid2',34)}<i style="font-size:19px">Perempuan</i></button></div></div>`,{0:()=>pick(0),1:()=>pick(1)})}
  if(U.i==null||S.clr[U.i]){const n=LV.findIndex((_,i)=>!S.clr[i]);if(n>=0&&!U.k){U.i=n;U.c=LV[n].ch}}menu();rehat()}
 const today=()=>{const d=new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()},yest=()=>{const d=new Date();d.setDate(d.getDate()-1);return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()};
@@ -44,7 +44,7 @@ function album(i){const n=ST.length,s=ST[i],h=S.al[s.id];if(R.ph!='album'){clear
  Mg.add(cyl(1.7,1.9,.5,'#0a4a52',0,.25,6,40),cyl(1.72,1.72,.1,GOLD,0,.52,6,40));const o=s.mk();o.scale.setScalar(s.s);if(!h)o.traverse(m=>{if(m.isMesh||m.isSprite){m.material=PM('#1d3b42',{roughness:1});m.castShadow=false}});const g=G(o);g.position.set(0,.57,6);Mg.add(g);R.item=g;
  $('ui').className='';$('goal').hidden=false;goal('Jam Malaysia',0,0);$('goal').innerHTML=ic('clk')+' '+Object.keys(S.al).length+'/'+n;coinUI();$('big').style.top='11%';big('');$('big').innerHTML=h?`<span style="font-size:${s.n.length>16?.44:.6}em">${s.n}</span><small>${s.f}</small>`:`<span style="font-size:.6em">?</span><small>${s.id[0]=='n'?'Pasang peta negeri':s.id[0]=='e'?'Susun garis masa':s.id[0]=='p'?'Bina tiang negara':LV[+s.id.slice(1)].place}</small>`;if(h&&R.seen!=i)say(s.n);R.seen=i;
  bot(`<button data-a="a" class="ar" aria-label="Sebelum">${ic('left',26)}</button><button data-a="m">Makmal</button><button data-a="z" class="ar" aria-label="Seterusnya">${ic('right',26)}</button>`,{a:()=>album((i+n-1)%n),z:()=>album((i+1)%n),m:title})}
-$('bH').onclick=title;
+$('bH').onclick=title;$('bY').onclick=()=>{save();location.href='../index.html'};
 function level(i){U={c:LV[i].ch,i,k:1};warp(i,()=>LV[i].mini?miniGo(i):enter(i))}
 function enter(i){
  S.lv=i;if(CH[LV[i].ch].l[0]==i)S.ok=S.ask=0;save();clear();setWorld(LV[i].w);setHero();$('bH').hidden=false;$('big').style.top='30%';bot('');setPet();
@@ -217,7 +217,7 @@ function setHeroPose(p,t,dt,mv){
  H.position.set(X,(R.map?.42:0)+(p=='stamp'&&!calm?Math.abs(Math.sin(t*6))*.8:0),Z);if(R.land>0){R.land-=dt;const q=Math.max(0,R.land/.75);H.position.y+=q*q*11;H.rotation.y+=dt*16;if(R.land<=0){sfx('boom');burst(X,.6,Z);shake=.4;inv=1}}walk(H,t,mv);if(p=='stamp')turn(H,0,.15);else if(mv)turn(H,Math.atan2(vx,vz),Math.min(1,dt*14));
  if(R.carry&&R.carry.length){H.userData.aL.rotation.x=-2.9;H.userData.aR.rotation.x=-2.9}}
 const size=()=>{const b=$('st').getBoundingClientRect();ren.setSize(b.width,b.height,false);cam.aspect=b.width/Math.max(1,b.height);cam.updateProjectionMatrix();snap=true};const ro=new ResizeObserver(size);ro.observe($('st'));size();
-let last=0;const loop=ms=>{const rd=(ms-last)/1000,dt=Math.min(.07,rd);last=ms;clockT(rd);if(!PZ)tick(dt);$('bL').hidden=!qz();ren.render(scene,cam);requestAnimationFrame(loop)};
+let last=0;const loop=ms=>{const rd=(ms-last)/1000,dt=Math.min(.07,rd);last=ms;clockT(rd);if(!PZ)tick(dt);$('bL').hidden=!qz();$('bY').hidden=R.ph!='title';ren.render(scene,cam);requestAnimationFrame(loop)};
 /*TEST*/
 title();requestAnimationFrame(loop);
 }
@@ -226,7 +226,7 @@ function start(d){
  if(o&&o.hero>1)o.hero=1;if(o&&o.v==3){S={...fresh(),...o};if(S.hs[2]>2300)S.hs[2]=0;if(!o.clr){for(let j=0;j<(o.done?5:o.max||0);j++)S.clr[j]=1;S.hp=o.max||o.done||o.coin?1:0}}else if(o&&o.v==2&&o.sc!=null)S={...fresh(),hero:o.hero||0,hp:1,clr:Object.fromEntries(Array.from({length:o.sc},(_,j)=>[j,1])),coin:Math.round((o.coin||0)/5)};
  const go=()=>{try{init3()}catch(e){console.error(e);$('goal').textContent='Peranti ini tidak dapat memaparkan 3D.'}};
  try{speechSynthesis.getVoices()}catch(e){}
- Promise.race([document.fonts?document.fonts.load('40px "Titan One"'):0,new Promise(r=>setTimeout(r,1500))]).catch(()=>0).then(go)}
+ Promise.race([rasmi(),new Promise(r=>setTimeout(r,2500))]).then(()=>document.fonts?document.fonts.load('40px "Titan One"'):0).catch(()=>0).then(go)}
 const hot=window.claude?.hot;hot?.snapshot?.(()=>({st:S}));
 hot?.ready?hot.ready(start):start(hot?.data??{});
 }
