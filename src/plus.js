@@ -1,3 +1,6 @@
+/* pilih lagu: lagu asas ikut level, ulang main dapat lagu lain dalam kumpulan yang sama */
+const RASA=[['run','arked','sport','wira','joget','kereta','boss'],['m1','m2','laut','m6','teka','misteri','istana','m7','fly'],['m0','m3','m4','m5','pesta','food','tower','belt']],MAIN={};
+const lagu=i=>{const a=TK[i];if(!a)return'';const g=RASA.find(g=>g.includes(a));return g?g[(g.indexOf(a)+Math.max(0,(MAIN[i]||1)-1)*2)%g.length]:a};
 /* ===== mesej di jalur bawah, dengar soalan, ulang ini, rehat, laporan ibu bapa ===== */
 let tsT=0;
 const toast=(t,c='#8ff5f5',l=2200)=>{const e=$('ts');e.textContent=t;e.style.background=c;e.hidden=false;e.className='';void e.offsetWidth;e.className='on';$('bot').classList.add('dim');clearTimeout(tsT);tsT=setTimeout(noToast,l)};

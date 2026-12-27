@@ -35,7 +35,7 @@ const showIsle=c=>{if(!HB.is[c]){HB.is[c]=isle(c);HB.g.add(HB.is[c])}HB.is.forEa
 const hubTick=(dt,t)=>{vort.uniforms.t.value+=dt*(1+HB.sp*3);HB.sp=Math.max(0,HB.sp-dt*1.2);vort.uniforms.p.value=HB.sp*.6;HB.teeth.rotation.z-=dt*(.15+HB.sp*2);HB.gs.forEach(o=>o.rotation.z+=dt*o.userData.v*(.35+HB.sp*4));HB.ck.forEach((o,i)=>{o.position.y=o.userData.y+Math.sin(t*.7+i)*.35;o.rotation.y=Math.sin(t*.4+i)*.5;o.userData.m.rotation.z=-t*(1.2+HB.sp*18);o.userData.h.rotation.z=-t*(.1+HB.sp*2)});const o=HB.is[HB.cur];if(o){HB.pop=Math.min(1,HB.pop+dt*2.6);const e=1-Math.pow(1-HB.pop,3);o.scale.setScalar(.15+e*1.12);o.position.set(0,4.35+Math.sin(t*1.3)*.18,-1.9+e*1);o.rotation.y=Math.sin(t*.5)*.55+(1-e)*4}};
 /* terowong */
 let TN=null;const tunnel=()=>{if(TN)return TN;const g=G(),c=new V.Mesh(new V.CylinderGeometry(5,5,130,40,1,true),tunM);c.rotation.x=Math.PI/2;c.position.z=-55;g.add(c);const core=new V.Mesh(new V.CircleGeometry(4.6,40),new V.MeshBasicMaterial({color:'#fff6d8',fog:false,toneMapped:false}));core.position.z=-112;g.add(core);const it=[];for(let i=0;i<12;i++){const o=i%3==2?gear(.8,9,.2):clock(.75);o.position.set(Math.cos(i*2.4)*3.1,Math.sin(i*2.4)*3.1,-i*9-8);g.add(o);it.push(o)}for(let i=0;i<7;i++){const r=mesh(new V.TorusGeometry(4.5,.13,8,44),i%2?CY:BR,0,0,-i*16-6);r.castShadow=false;g.add(r);it.push(r)}const L=new V.PointLight('#fff0c0',1.8,30);L.position.set(0,2,2);g.add(L);TN={g,it,core};return TN};
-function warp(i,f){
+function warp(i,f){MAIN[i]=(MAIN[i]||0)+1;
  const y1=YR[i],y0=R.ph=='shop'||R.ph=='stamp'?YR[Math.max(0,i-1)]:NOW;try{speechSynthesis.cancel()}catch(e){}
  RV.clear();clear();setHero();setPet();R={ph:'warp',t:0,i,y0:y0==y1?NOW+37:y0,y1};bot('');$('q').innerHTML='';$('ui').className='warp';$('bH').hidden=true;$('coin').hidden=true;$('big').style.top='16%';goal('');$('goal').hidden=true;big('');const T=tunnel();scene.add(T.g);if(W)W.visible=false;snap=true;sfx('warp');
  later(calm?.7:2.3,()=>{scene.remove(T.g);W.visible=true;$('ui').className='';$('goal').hidden=false;$('fl').className='';void $('fl').offsetWidth;$('fl').className='on';f()})}
@@ -43,7 +43,7 @@ const warpTick=(dt,t)=>{tunM.uniforms.t.value+=dt;TN.it.forEach((o,i)=>{o.positi
 const flip=y=>(''+y).split('').map(d=>`<b>${d}</b>`).join('');
 /* menu: dail destinasi */
 let U={c:0,i:0};
-function menu(){
+function menu(){R.kd=0;
  const c=CH[U.c],al=Object.keys(S.al).length,dn=S.day.d==today();if(!c.l.includes(U.i))U.i=c.l.find(i=>!S.clr[i]);if(U.i==null)U.i=c.l[0];const l=LV[U.i],y=YR[U.i];
  if(HB.cur!=U.c)showIsle(U.c);
  bot(`<div class="con"><div class="dial"><button data-a="a" class="ar" aria-label="Era sebelum">${ic('left',26)}</button><div class="yr" aria-label="Tahun ${y}">${flip(y)}</div><button data-a="z" class="ar" aria-label="Era seterusnya">${ic('right',26)}</button></div>

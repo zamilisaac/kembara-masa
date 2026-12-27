@@ -1,6 +1,6 @@
 /* ===== BUNYI: muzik dan kesan dijana dalam pelayar, tiada fail luar ===== */
 let vol=2,mg=null,sg=null,out=null,nb=null,trk='',sN=0,sT=0; /* vol 2=semua, 1=kesan sahaja, 0=senyap */
-const PENT=[0,2,4,7,9],MIN=[0,3,5,7,10],SLEN=[0,1,5,7,8];
+const PENT=[0,2,4,7,9],MIN=[0,3,5,7,10],SLEN=[0,1,5,7,8],SUS=[0,2,5,7,10],HIJ=[0,1,4,7,8];
 /* [bpm, nada asas, skala, bunyi melodi, akord 4 bar, melodi 4x16 langkah] */
 const TR={
 title:[104,60,PENT,'triangle',[0,-3,5,7],['4...5.7.5...4...','5...4.2.4.......','7...5.4.5.7.9...','7.5.4.5.4.......']],
@@ -20,16 +20,42 @@ belt:[128,55,MIN,'square',[0,0,3,-2],['5.5...7.5...4...','5.5...8.7...5...','7.7
 sport:[140,62,PENT,'sawtooth',[0,5,7,5],['5.55..7.9...7...','8.88..7.5...7...','6.66..7.8.9.8.7.','7...9...5.......']],
 fly:[118,67,PENT,'triangle',[0,-3,5,7],['9.....7...5...7.','8.....7...5.....','7...8...9...7...','5...7...5.......']],
 boss:[146,57,MIN,'sawtooth',[0,0,-2,-4],['5.55..7.5.4.5...','5.55..8.7.5.4...','4.44..6.4.3.4...','3.4.5.7.8.7.5.4.']],
+/* lagu tambahan: 8 bar, bahagian A dan B. Unsur ke-7 ialah gaya gendang */
+joget:[138,62,PENT,'triangle',[0,5,7,0,-3,5,7,0],['7.57.57.9.7.5...','8.78.78.7.5.4...','7.57.57.9.8.7...','5.7.5.4.5.......','4.54.54.7.5.4...','5.75.75.8.7.5...','9.79.79.8.7.5...','7.5.4.2.5.......'],'j'],
+laut:[92,57,SUS,'sine',[0,5,-2,0,7,5,-2,0],['5...7..8.7..5...','4...5..7.5......','8...7..5.4..5...','7.......5.......','9...8..7.8......','7...5..4.5..7...','8..7..5.4...2...','5...............'],'o'],
+misteri:[96,57,HIJ,'sine',[0,0,1,0,-4,-4,1,0],['5..6....5..3....','5..6..8..7......','6..7....6..5....','3..4..5.........','8..7....6..7....','5..6..5..3......','7..6..7..8......','6..5..5.........'],'m'],
+kereta:[144,64,PENT,'square',[0,0,5,5,7,5,0,7],['5.5.7.5.5.7.9...','5.5.7.5.4.2.4...','6.6.8.6.6.8.9...','8.7.6.5.6.......','9.9.7.9.8.7.5...','8.8.6.8.7.6.5...','5.7.9.7.5.7.9.8.','7...8...9.......'],'t'],
+istana:[84,60,PENT,'triangle',[0,-3,5,7,0,-3,2,7],['5.......7...8...','9.......8.7.....','8...7...5...7...','7...............','9.......9...8...','7...8...9.......','8...7...5...4...','5...............'],'r'],
+wira:[132,57,MIN,'sawtooth',[0,-2,-4,-2,0,3,-2,0],['5...5.7.8...7...','7...7.5.4...5...','6...6.7.8.9.8...','7.......5.......','9..9..8.7...8...','8..8..7.6...7...','7.6.5.7.8.7.9...','8...7...5.......'],'w'],
+teka:[104,65,SUS,'square',[0,-2,5,0,3,-2,5,0],['5.7...5.8...7...','4.5...4.7...5...','6.8...6.9...8...','7.5.7...5.......','8.....8.7.5.....','7.....7.5.4.....','6.7.8.....9.8...','7.8.5...........'],'o'],
+arked:[150,60,PENT,'square',[0,7,-3,5,0,7,5,7],['5.7.9.7.5.7.9...','4.7.9.7.4.7.9...','5.7.8.7.5.7.8...','6.8.9.8.6.8.9...','9.9.8.7.9.9.8...','7.7.5.4.7.7.9...','8.8.7.6.8.8.6...','7.8.9.7.5.......'],'t'],
+kedai:[112,65,PENT,'triangle',[0,-3,2,7,0,-3,5,7],['7..5..7.....8...','7..5..4.........','5..7..8..7..5...','4.....5.........','9..8..7.....5...','7..5..7..8......','8..7..5..4..5...','7.....5.........'],'b'],
+kedai2:[100,62,SUS,'sine',[0,5,-2,3,0,5,7,0],['5..7..8.....7...','8..7..5.........','7..5..4.....5...','4...............','8..9..8.....7...','5..7..8.........','9..8..7..5..7...','5...............'],'b'],
 end:[128,60,PENT,'triangle',[0,5,7,0],['5.7.9.7.9...7...','8.9.8.7.5...7...','6.7.8.7.9.8.7.6.','7.8.9...5.......']]};
 const noiseBuf=c=>{const b=c.createBuffer(1,c.sampleRate*.5,c.sampleRate),d=b.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;return b};
 const HZ=m=>440*Math.pow(2,(m-69)/12);
 const tone=(c,o,ty,f,t,d,v,f2)=>{const s=c.createOscillator(),g=c.createGain();s.type=ty;s.frequency.setValueAtTime(f,t);if(f2)s.frequency.exponentialRampToValueAtTime(f2,t+d);g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(v,t+.008);g.gain.exponentialRampToValueAtTime(.0001,t+d);s.connect(g).connect(o);s.start(t);s.stop(t+d+.02)};
 const hiss=(c,o,b,t,d,v,ty,f,f2)=>{const s=c.createBufferSource(),g=c.createGain(),q=c.createBiquadFilter();s.buffer=b;q.type=ty;q.frequency.setValueAtTime(f,t);if(f2)q.frequency.exponentialRampToValueAtTime(f2,t+d);g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.0001,t+d);s.connect(q).connect(g).connect(o);s.start(t,Math.random()*.1);s.stop(t+d)};
+/* gaya gendang: j joget/kompang, o ombak, m misteri, t cepat, r diraja, w wira, b bossa */
+function gendang(c,o,b,g,i,n,t){
+ const K=v=>tone(c,o,'sine',130,t,.16,v,42),S=v=>{hiss(c,o,b,t,.12,v,'bandpass',1900);tone(c,o,'triangle',210,t,.08,v*.8,120)},H=v=>hiss(c,o,b,t,.03,v,'highpass',7500),P=(f,v)=>tone(c,o,'sine',f,t,.1,v,f*.72),I=(...a)=>a.includes(i);
+ if(g=='j'){if(I(0,6,8,14))P(180,.2);if(I(3,4,11,12))P(340,.12);if(I(2,7,10,15))P(260,.09);if(I(0,8))K(.24);if(i%2)H(.03)}
+ if(g=='o'){if(I(0,10))K(.2);if(I(4,12))hiss(c,o,b,t,.3,.05,'bandpass',900,2600);if(I(3,7,11,15))P(420,.05)}
+ if(g=='m'){if(I(0))K(.26);if(I(6,14))P(150,.12);if(I(3,11))P(520,.045);if(i%4==2)H(.025)}
+ if(g=='t'){if(i%4==0)K(.3);if(I(4,12))S(.11);if(i%4==2)H(.07);else if(i%2==0)H(.03);if(n%64>59)S(.07)}
+ if(g=='r'){if(I(0))K(.3);if(I(8))K(.2);if(I(4,12))S(.07);if(I(13,14,15)&&(n>>4)%2)S(.05)}
+ if(g=='w'){if(I(0,3,8,11))K(.3);if(I(4,12))S(.13);if(i%2==0)H(.04);if(I(14,15))P(140,.16)}
+ if(g=='b'){if(I(0,6,8,14))K(.17);if(I(3,6,10,12))P(760,.05);if(i%2==0)H(.035)}
+ if(n%128==0)hiss(c,o,b,t,.45,.05,'highpass',5000)}
 function note(c,o,b,k,n,t){ /* satu langkah 1/16 */
- const [bpm,rt,sc,ty,ch,mel]=TR[k],st=60/bpm/4,bar=(n>>4)%4,i=n%16,r=rt+ch[bar],bs=k=='boss',rep=(n>>6)%2,x=mel[bar][i],q=ty=='square'||ty=='sawtooth'?.055:.13;
- if(x!='.'){const d=+x-5+(rep&&!bs&&i%8==0?2:0),m=rt+12+sc[((d%5)+5)%5]+12*Math.floor(d/5);tone(c,o,ty,HZ(m),t,st*(mel[bar][i+1]=='.'?3.2:1.6),q);if(!bs)tone(c,o,'sine',HZ(m+12),t,st*1.5,.03)}
+ const [bpm,rt,sc,ty,ch,mel,gd]=TR[k],L=mel.length,st=60/bpm/4,bar=(n>>4)%L,i=n%16,r=rt+ch[bar],bs=k=='boss',rep=(n>>6)%2,
+  /* susunan berubah setiap 8 bar: penuh, tambah harmoni, lapang, penuh */
+  bh=k=='title'?0:(n>>7)%4,lp=bh==2,hm=bh==1||bh==3,x=mel[bar][i],q=ty=='square'||ty=='sawtooth'?.055:.13;
+ if(x!='.'){const d=+x-5+(rep&&!bs&&L==4&&i%8==0?2:0),m=rt+12+sc[((d%5)+5)%5]+12*Math.floor(d/5);tone(c,o,lp?'sine':ty,HZ(m),t,st*(mel[bar][i+1]=='.'?3.2:1.6),lp?.13:q);if(hm&&i%4==0)tone(c,o,'triangle',HZ(m-(bh==1&&sc==PENT?5:12)),t,st*2.4,.045);if(!bs)tone(c,o,'sine',HZ(m+12),t,st*1.5,.03)}
  if(bs?i%2==0:[0,3,6,8,11,14].includes(i))tone(c,o,'triangle',HZ(r-24+(i%8==6?7:0)),t,st*1.9,.2);
  if(!bs&&i%4==2)for(const a of [0,7,12])tone(c,o,'triangle',HZ(r+a),t,st*1.2,.032);
+ if(lp&&!bs){if(i%4==2)hiss(c,o,b,t,.03,.035,'highpass',7500);if(i==0)tone(c,o,'sine',130,t,.16,.2,42);if(i%2==0)tone(c,o,'sine',HZ(r+12+[0,7,12,7][(i>>1)%4]),t,st*1.7,.05);return}
+ if(gd)return gendang(c,o,b,gd,i,n,t);
  if(i%8==0||bs&&i%4==0)tone(c,o,'sine',130,t,.16,.34,42);
  if(i%8==4){hiss(c,o,b,t,.13,.13,'bandpass',1900);tone(c,o,'triangle',210,t,.08,.1,120)}
  if(i%2==0&&(k!='title'||i%4==2))hiss(c,o,b,t,.035,i%4==2?.06:.03,'highpass',7500);

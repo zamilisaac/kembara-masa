@@ -1,6 +1,6 @@
 /* ===== daftar permainan dan album ===== */
 const MINI=[MDAC,MERA,MGLB,MSAIL,MDOM,MPIPE,MBUB,MTD,MSPY,MCITY,MSLNG,MRAFT,MTAC,MSHEL,MRAIL,MDET,MTBL,MSIM,MSHD,MJAT,MFLG,MHOK,MSTD,MWRD,MBEE];
-const TK=['m2','fly','fly','m1','m5','m6','food','boss','m6','belt','sport','run','tower','title','belt','m4','m6','tower','m6','title','m5','sport','run','m7','m1'];
+const TK=['m2','arked','fly','laut','m5','teka','food','wira','misteri','belt','sport','run','m6','m1','kereta','m4','istana','m3','tower','m0','pesta','boss','joget','m7','fly'];
 const OPT={1:()=>['Dahulu','Kini'],0:()=>R.L.map(l=>l.d[0]),3:()=>R.br.map(b=>b.t),4:()=>R.kd.filter(k=>!k.off).map(k=>k.t),5:()=>R.sr.map(s=>s.t),6:()=>R.bb.map(b=>b.t),2:()=>R.pn.map(p=>p.n),7:()=>R.L.map(l=>l.t),8:()=>R.dc.map(d=>d.t),9:()=>[R.L[0].d[0],...DRH],10:()=>R.fr.map(f=>f.t),11:()=>R.fk?(R.fk.s?[R.fk.q[3],R.fk.q[2]]:[R.fk.q[2],R.fk.q[3]]):[],12:()=>R.tk.map(t=>t.t),13:()=>R.f5=='lihat'?R.kd.map(k=>k.t):[],14:()=>THN,15:()=>R.cu[2]||[],17:()=>R.pd.map(p=>p.t),16:()=>['Kerusi raja','Kerusi Yang di-Pertua Negeri'],20:()=>R.cu?WRN.map(w=>w[1]):['Penuh','Separuh tiang'],22:()=>R.sh?[R.sh.q[1],R.sh.q[2]]:[],24:()=>R.kl.map(k=>k.t)};
 const naik=(o,y)=>{o.position.y=y;return G(o)};
 const ST=[['Waadat','Janji raja dan rakyat',()=>G(cyl(.08,.14,1.8,GOLD,0,.9,0,12),rb(2,.1,.12,GOLD,0,1.75,0,.04),...[-.9,.9].map(x=>cyl(.42,.25,.14,x<0?'#ffd23f':'#35b8ff',x,1.05,0,20)),cyl(.5,.6,.14,EN,0,.07,0,22)),1.3],
