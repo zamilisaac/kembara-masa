@@ -21,7 +21,7 @@ const JL={
  pintu(p){const d=p.D.find(d=>Math.abs(X-d.x)<=d.w/2)||p.D[0],k=R.K[p.j];if(d.v==p.j){p.ok=1;R.jm++;R.bt=(R.bt||0)+(p.ms?0:1);d.bk=1;$('q').innerHTML='';sfx('put');sfx('coin');S.coin+=2;coinUI();burst(d.x,2,p.z);mood('joy',1.2);say('Betul! '+k[1]);this.cerita(k[1]+'. '+k[2],p.ms?'Dah ingat!':'Betul!');R.tj=null;this.ui();if(R.jm==R.pg.length)later(2.4,()=>{if(R.ph=='jl')this.cerita(LV[R.i].when,'Gerbang masa dibuka! Jom main')})}
   else{p.ms++;Z=p.z+3.2;vz=5;if(!d.x0){d.x0=1;d.b.material=PM('#6b7280');sfx('no');shake=.15;mood('sad',.8);const s=R.K[d.v];this.cerita(s[2],'Itu '+s[1],'salah');say('Itu '+s[1])}}},
  masuk(l){const i=R.i,k=i+'.'+R.s;S.nt=S.nt||{};(S.kd5=S.kd5||{})[i]=1;if(!l&&!S.nt[k]){S.nt[k]=1;S.coin+=5}save();$('q').innerHTML='';$('pan').hidden=true;H.visible=true;bot('');$('fl').className='';void $('fl').offsetWidth;$('fl').className='on';sfx('warp');W.visible=true;arrow.visible=false;LV[i].mini?miniGo(i):enter(i)},
- tick(dt,t){if(R.mj)return RG.tick(dt,t);tunM.uniforms.t.value+=dt*.35;const L=R.LB/2-.6;R.pg.forEach((p,q)=>{const on=R.jk5>=R.n&&q<=R.jm;if(on){if(!p.GG.visible){p.GG.visible=true;sfx('boom');shake=.12;R.ex.forEach(e=>e.l.visible=false)}p.GG.position.y+=(0-p.GG.position.y)*Math.min(1,dt*5)}});const lb=R.dw5>0?-.76:.12;R.dw5=Math.max(0,(R.dw5||0)-dt);X=Math.max(-L,Math.min(L,X+vx*dt*lb));Z=Math.min(10.5,Z+vz*dt*lb);
+ tick(dt,t){if(R.mj)return RGU.tick(dt,t);tunM.uniforms.t.value+=dt*.35;const L=R.LB/2-.6;R.pg.forEach((p,q)=>{const on=R.jk5>=R.n&&q<=R.jm;if(on){if(!p.GG.visible){p.GG.visible=true;sfx('boom');shake=.12;R.ex.forEach(e=>e.l.visible=false)}p.GG.position.y+=(0-p.GG.position.y)*Math.min(1,dt*5)}});const lb=R.dw5>0?-.76:.12;R.dw5=Math.max(0,(R.dw5||0)-dt);X=Math.max(-L,Math.min(L,X+vx*dt*lb));Z=Math.min(10.5,Z+vz*dt*lb);
   for(const e of R.ex){const d=Math.hypot(e.x-X,e.z-Z);if(!e.on&&d<3.4&&!(R.dw5>.4))this.jumpa(e);if(e.sp>0){e.sp-=dt;const k=1-Math.max(0,e.sp);e.q.rotation.y=k*6.283;e.q.scale.setScalar(1+Math.sin(k*3.14)*.25)}else e.q.rotation.y=Math.sin(t*.8+e.j)*.3;e.rg.scale.setScalar(1+Math.sin(t*4+e.j)*.05);e.ty.position.y=3.5+Math.sin(t*3+e.j)*.2;if(d<1.75){const a=(X-e.x)/d,b=(Z-e.z)/d;X=e.x+a*1.75;Z=e.z+b*1.75}}
   R.co=R.co.filter(c=>{c.rotation.y=t*3;if(Math.hypot(c.position.x-X,c.position.z-Z)<1.2){S.coin++;coinUI();sfx('coin');Mg.remove(c);return false}return true});
   const p=R.pg.find(p=>!p.ok);for(const q of R.pg)for(const d of q.D)if(d.bk)d.g.position.y+=(-4.4-d.g.position.y)*Math.min(1,dt*7);
@@ -35,7 +35,7 @@ const GLP5=PM('#234a55',{roughness:.9});
 /* aliran level: laluan yang belum dijelajah dahulu, kemudian permainan */
 const setBaru=i=>NOTA[i]&&!TERUS.includes(i)?setN(i).findIndex((_,s)=>!(S.nt||{})[i+'.'+s]):-1;
 const levelTerus=level;
-const jelajah=(i,s)=>{U={c:LV[i].ch,i,k:1};const [m,v]=ragamR(i,s);warp(i,()=>m=='jalan'?JL.mula(i,s):RG.mula(i,s,m,v))};
+const jelajah=(i,s)=>{U={c:LV[i].ch,i,k:1};const [m,v]=ragamR(i,s);warp(i,()=>m=='jalan'?JL.mula(i,s):RGU.mula(i,s,m,v))};
 const mulaLevel=i=>{const s=setBaru(i);s<0?levelTerus(i):jelajah(i,s)};
 /* kemajuan: fakta yang dijawab betul tanpa petunjuk */
 const ingat5=i=>{const v=Object.entries(S.kn||{}).filter(([k])=>k.startsWith(i+'|'));return[v.filter(x=>x[1]==2).length,v.length]};
