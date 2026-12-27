@@ -9,8 +9,8 @@ const noToast=()=>{clearTimeout(tsT);$('ts').hidden=true;$('bot').classList.remo
 const RV=new Map(),esc=t=>(t+'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const acn=k=>{const c=LV[R.i].ch,s=S.ac[c]=S.ac[c]||[0,0];s[k]++};
 const qz=()=>(R.ph=='mini'&&!R.over)||(R.ph=='boss'&&R.cur&&!R.lock);
-const rt=q=>{if(!qz())return;tahu(q,1);acn(0);const k=R.i+'|'+q,w=S.w[k];if(w&&--w.n<=0)delete S.w[k]};
-const wr=(q,a)=>{if(!qz())return;tahu(q,0);acn(1);const k=R.i+'|'+q,w=S.w[k];S.w[k]={q,a,n:Math.min(3,(w?w.n:0)+1)};RV.set(k,[q,a]);const K=Object.keys(S.w);if(K.length>60)delete S.w[K[0]]};
+const rt=q=>{if(!qz())return;const bb=kn(q)<1;tahu(q,1);if(!bb)acn(0);const k=R.i+'|'+q,w=S.w[k];if(w&&--w.n<=0)delete S.w[k]};
+const wr=(q,a)=>{if(!qz())return;tahu(q,0);if(!percuma())acn(1);const k=R.i+'|'+q,w=S.w[k];S.w[k]={q,a,n:Math.min(3,(w?w.n:0)+1)};RV.set(k,[q,a]);const K=Object.keys(S.w);if(K.length>60)delete S.w[K[0]]};
 const weak=n=>Object.values(S.w).sort((a,b)=>b.n-a.n).slice(0,n);
 const rvH=()=>{const v=[...RV.values()].slice(-3);return v.length?`<div class="rv"><h3>Ulang ini</h3>${v.map(([q,a],i)=>`<div><span>${esc(q)}<b>${esc(a)}</b></span><button data-a="v${i}" aria-label="Dengar: ${esc(q)} ${esc(a)}">${ic('sfx',22)}</button></div>`).join('')}</div>`:''};
 const rvF=()=>Object.fromEntries([...RV.values()].slice(-3).map(([q,a],i)=>['v'+i,()=>speak(q+'. '+a)]));
@@ -38,11 +38,12 @@ function rehat(){if(!S.rm||SES<S.rm*60||PZ)return;const go=()=>{SES=0;try{localS
 /* laporan ibu bapa */
 function laporan(){
  const L=LV.length,done=LV.filter((_,i)=>S.clr[i]).length,st=LV.reduce((a,_,i)=>a+(S.st[i]||0),0),A=Object.values(S.ac).reduce((a,b)=>[a[0]+b[0],a[1]+b[1]],[0,0]),pc=a=>a[0]+a[1]>4?Math.round(a[0]/(a[0]+a[1])*100)+'%':'Belum cukup data';
- const D7=Array.from({length:7},(_,i)=>{const d=new Date();d.setDate(d.getDate()-6+i);return[['Ahd','Isn','Sel','Rab','Kha','Jum','Sab'][d.getDay()],Math.round((S.dy[d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()]||0)/60)]}),mx=Math.max(10,...D7.map(d=>d[1])),W=weak(6);
+ const D7=Array.from({length:7},(_,i)=>{const d=new Date();d.setDate(d.getDate()-6+i);return[['Ahd','Isn','Sel','Rab','Kha','Jum','Sab'][d.getDay()],Math.round((S.dy[d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()]||0)/60)]}),mx=Math.max(10,...D7.map(d=>d[1])),W=weak(6),KF=Object.entries(S.kn||{}),kf=(f,l)=>KF.filter(([k,v])=>f(v)&&(!l||l.includes(+k.split('|')[0]))).length,jl=NOTA.reduce((a,_,i)=>a+setN(i).length,0),jd=Object.keys(S.nt||{}).length;
  pz(`<div class="con lp"><div class="dq">Laporan ibu bapa</div>
  <div class="kp"><div><b>${done}/${L}</b>level siap</div><div><b>${st}/${L*3}</b>bintang</div><div><b>${A[0]+A[1]>4?pc(A):'Belum'}</b>jawapan betul</div></div>
+ <h3>Apa yang anak ingat</h3><div class="kp"><div><b>${kf(v=>v==2)}</b>ingat sendiri</div><div><b>${kf(v=>v==1)}</b>baru belajar</div><div><b>${kf(v=>v<1)}</b>perlu ulang</div></div><p class="nt">Bilangan fakta. "Ingat sendiri" bermaksud dijawab betul tanpa petunjuk. Laluan dan kad nota siap: ${jd} daripada ${jl}.</p>
  <h3>Masa main, 7 hari</h3><div class="br">${D7.map(d=>`<div><i>${d[1]||''}</i><u style="height:${Math.max(3,d[1]/mx*70)}px"></u>${d[0]}</div>`).join('')}</div><p class="nt">Angka dalam minit.</p>
- <h3>Kemajuan ikut tajuk</h3>${CH.map((c,j)=>{const n=c.l.filter(i=>S.clr[i]).length;return`<div class="pr"><span>${c.c} ${c.n}</span><em>${n}/${c.l.length} level</em><div><i style="width:${n/c.l.length*100}%"></i></div><small>Jawapan betul: ${pc(S.ac[j]||[0,0])}</small></div>`}).join('')}
+ <h3>Kemajuan ikut tajuk</h3>${CH.map((c,j)=>{const n=c.l.filter(i=>S.clr[i]).length;return`<div class="pr"><span>${c.c} ${c.n}</span><em>${n}/${c.l.length} level</em><div><i style="width:${n/c.l.length*100}%"></i></div><small>Ingat sendiri ${kf(v=>v==2,c.l)} fakta. Jawapan betul: ${pc(S.ac[j]||[0,0])}</small></div>`}).join('')}
  <h3>Tanya anak soalan ini</h3>${W.length?W.map(w=>`<div class="wk"><span>${esc(w.q)}</span><b>${esc(w.a)}</b></div>`).join(''):`<p class="nt">Belum ada jawapan yang perlu diulang. Soalan yang anak salah akan muncul di sini.</p>`}
  <h3>Peringatan rehat</h3><div class="rm">${[15,20,30,0].map(m=>`<button data-a="m${m}" aria-pressed="${S.rm==m}" class="${S.rm==m?'on':''}">${m?m+' minit':'Tutup'}</button>`).join('')}</div>
  <p class="nt">Rekod ini hanya disimpan dalam telefon ini. Ia bermula dari kemas kini 27 Disember 2026.</p><button data-a="x" class="jump"><span>Tutup laporan</span></button></div>`,
