@@ -103,3 +103,7 @@ Setiap level mengajar dahulu sebelum menguji.
 3. **Sendiri**: fakta yang sama muncul semula tanpa petunjuk. Jika silap, ia diajar semula.
 
 Isi nota ada dalam `src/nota.js` (Tahun 6) dan `src5/nota.js` (Tahun 5): `[gambar, label, penerangan]`. Laluan, kad Nota dan pintu ingatan semuanya guna senarai yang sama. `S.nt` menyimpan laluan yang siap, `S.kn` menyimpan tahap setiap fakta (0.5 ajar semula, 1 sudah ditunjuk, 2 ingat sendiri). Jangan guna semula nama medan `R` milik enjin seperti `R.ft` (langkah kaki) atau `R.h` (hati).
+
+## Hadiah datang dan trivia
+
+`src/hadiah.js`: hadiah harian (kitaran 7 hari), peti mingguan dengan warna beg baharu, dan satu trivia sehari (28 soalan). Simpanan `kembaraHadiah` dikongsi oleh Tahun 5 dan 6. Kiraan ialah jumlah hari datang, bukan hari berturut-turut, supaya anak tidak rasa dihukum apabila terlepas sehari.

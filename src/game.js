@@ -34,7 +34,7 @@ function title(){
  if(!WC.hub)hub();R={ph:'title',t:0};clear();setWorld('hub');W.visible=true;setHero();setPet();[1].forEach(k=>{const o=hero((S.hero+k)%2);guest.push(o);scene.add(o)});litPips();
  $('ui').className='menu';$('goal').hidden=true;$('pw').hidden=true;coinUI();$('q').innerHTML='';big('');$('big').style.top='6px';$('big').innerHTML=LOGO;$('bH').hidden=true;$('bY').hidden=false;snap=true;
  if(!S.hp){if(HB.cur!=0)showIsle(0);const pick=h=>{S=fresh();S.hero=h;S.hp=1;save();sfx('up');title()};return bot(`<div class="con"><div class="era"><span>Maharaja Lupa pecahkan Jam Malaysia!</span><br>Kutip ${ST.length} serpihan masa yang hilang.</div><div class="dock" style="grid-template-columns:1fr 1fr"><button data-a="0" style="min-height:72px">${ic('kid',34)}<i style="font-size:19px">Lelaki</i></button><button data-a="1" style="min-height:72px">${ic('kid2',34)}<i style="font-size:19px">Perempuan</i></button></div></div>`,{0:()=>pick(0),1:()=>pick(1)})}
- if(U.i==null||S.clr[U.i]){const n=LV.findIndex((_,i)=>!S.clr[i]);if(n>=0&&!U.k){U.i=n;U.c=LV[n].ch}}menu();rehat()}
+ if(U.i==null||S.clr[U.i]){const n=LV.findIndex((_,i)=>!S.clr[i]);if(n>=0&&!U.k){U.i=n;U.c=LV[n].ch}}menu();rehat();if(!PZ&&(Object.keys(S.clr).length||HD.n))hadiah(1)}
 const today=()=>{const d=new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()},yest=()=>{const d=new Date();d.setDate(d.getDate()-1);return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()};
 /* cabaran harian: 5 soalan, yang pernah salah didahulukan */
 function daily(){const c=LV.map((_,i)=>i).filter(i=>LV[i].mini&&S.clr[i]),i=c.length?harianLemah():3;warp(i,()=>miniGo(i,1))}
