@@ -43,7 +43,7 @@ Fakta disusun daripada teks digital Buku Teks Sejarah Tahun 5 SK. Muka surat ada
 | Standard | Game |
 |---|---|
 | 6.1.1 hingga 6.1.3 | Dacing Waadat |
-| 6.1.4 | Dua Zaman |
+| 6.1.4 | Mesin Zaman |
 | 6.1.5 | Kapal Kertas |
 | 6.2.1, 6.2.2 | Angin Monsun |
 | 6.2.3 hingga 6.2.5 | Domino Damai |
