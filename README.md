@@ -93,3 +93,13 @@ Fakta disemak dengan Buku Teks Sejarah Tahun 6 SK (DBP, 2021).
 | 12.4.1 hingga 12.4.5 | Misi Dunia |
 
 Jata digambarkan melalui satu unsur utama, bukan lukisan jata penuh. Bagi Perak dan Selangor, game menggunakan tajuk lagu negeri.
+
+## Cara belajar: jelajah, ingat, main
+
+Setiap level mengajar dahulu sebelum menguji.
+
+1. **Jelajah** (`src/jelajah.js`): laluan 3D. Hampiri objek untuk kenal fakta, kemudian lari ke pintu yang betul. Silap pintu tidak dihukum.
+2. **Dibimbing** (`src/ajar.js`): dalam permainan, fakta baharu dipaparkan bersama jawapan dan anak panah. Salah pertama tidak menghilangkan hati.
+3. **Sendiri**: fakta yang sama muncul semula tanpa petunjuk. Jika silap, ia diajar semula.
+
+Isi nota ada dalam `src/nota.js` (Tahun 6) dan `src5/nota.js` (Tahun 5): `[gambar, label, penerangan]`. Laluan, kad Nota dan pintu ingatan semuanya guna senarai yang sama. `S.nt` menyimpan laluan yang siap, `S.kn` menyimpan tahap setiap fakta (0.5 ajar semula, 1 sudah ditunjuk, 2 ingat sendiri). Jangan guna semula nama medan `R` milik enjin seperti `R.ft` (langkah kaki) atau `R.h` (hati).

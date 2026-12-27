@@ -9,8 +9,8 @@ const noToast=()=>{clearTimeout(tsT);$('ts').hidden=true;$('bot').classList.remo
 const RV=new Map(),esc=t=>(t+'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const acn=k=>{const c=LV[R.i].ch,s=S.ac[c]=S.ac[c]||[0,0];s[k]++};
 const qz=()=>(R.ph=='mini'&&!R.over)||(R.ph=='boss'&&R.cur&&!R.lock);
-const rt=q=>{if(!qz())return;acn(0);const k=R.i+'|'+q,w=S.w[k];if(w&&--w.n<=0)delete S.w[k]};
-const wr=(q,a)=>{if(!qz())return;acn(1);const k=R.i+'|'+q,w=S.w[k];S.w[k]={q,a,n:Math.min(3,(w?w.n:0)+1)};RV.set(k,[q,a]);const K=Object.keys(S.w);if(K.length>60)delete S.w[K[0]]};
+const rt=q=>{if(!qz())return;tahu(q,1);acn(0);const k=R.i+'|'+q,w=S.w[k];if(w&&--w.n<=0)delete S.w[k]};
+const wr=(q,a)=>{if(!qz())return;tahu(q,0);acn(1);const k=R.i+'|'+q,w=S.w[k];S.w[k]={q,a,n:Math.min(3,(w?w.n:0)+1)};RV.set(k,[q,a]);const K=Object.keys(S.w);if(K.length>60)delete S.w[K[0]]};
 const weak=n=>Object.values(S.w).sort((a,b)=>b.n-a.n).slice(0,n);
 const rvH=()=>{const v=[...RV.values()].slice(-3);return v.length?`<div class="rv"><h3>Ulang ini</h3>${v.map(([q,a],i)=>`<div><span>${esc(q)}<b>${esc(a)}</b></span><button data-a="v${i}" aria-label="Dengar: ${esc(q)} ${esc(a)}">${ic('sfx',22)}</button></div>`).join('')}</div>`:''};
 const rvF=()=>Object.fromEntries([...RV.values()].slice(-3).map(([q,a],i)=>['v'+i,()=>speak(q+'. '+a)]));
@@ -26,8 +26,8 @@ addEventListener('keydown',e=>{if(!PZ)return;e.stopImmediatePropagation();if(e.k
 /* pilihan jawapan yang sedang ada di skrin */
 const OPT={4:()=>R.ch.map(p=>p[0]),15:()=>R.ch.map(p=>p[0]),7:()=>D().s,16:()=>D().s,10:()=>R.rw[R.row].o.map(a=>PR5[a]),11:()=>R.gate.p.map(p=>p.t),18:()=>R.gate.p.map(p=>p.t),12:()=>KM5,13:()=>R.gate.o,14:()=>R.L.map(i=>FEST[i.i].n),22:()=>R.sp.map(s=>s.d[1]),23:()=>R.fs.filter(f=>!f.lv).map(f=>f.t),25:()=>R.nm.map(n=>n.t),27:()=>R.sd?[R.cu[2],R.cu[1]]:[R.cu[1],R.cu[2]],28:()=>R.np.map(p=>KMU[p.i][0]),29:()=>TUJ,30:()=>R.tg.map(t=>t.t),31:()=>R.op.map(o=>o.t)};
 function dengar(){if(!qz()||PZ)return;const c=$('q').cloneNode(true);c.querySelectorAll('#tm').forEach(e=>e.remove());const q=[...c.childNodes].map(n=>n.textContent.trim()).filter(Boolean).join('. ')||LV[R.i].when;let o=[];try{o=R.ph=='boss'?R.pads.map(p=>p.t):OPT[R.i]?OPT[R.i]():[]}catch(e){}
- const t=q+(o.length?'. Pilihan: '+o.join(', '):'');
- pz(`<div class="con"><div class="dq">${esc(q)}</div>${o.length?`<ul>${o.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}<div class="two"><button data-a="s">${ic('sfx',26)} Dengar lagi</button><button data-a="x" class="jump"><span>Sambung main</span></button></div><p class="nv" ${voz()?'hidden':''}>Telefon ini tiada suara Bahasa Melayu.</p></div>`,{s:()=>speak(t),x:unpz});speak(t)}
+ const aj=diajar()?R.aj.a:'',t=q+(aj?'. Jawapan: '+aj:o.length?'. Pilihan: '+o.join(', '):'');
+ pz(`<div class="con"><div class="dq">${esc(q)}</div>${o.length?`<ul>${o.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}${aj?`<ul><li style="color:#ffd23f">Jawapan: ${esc(aj)}</li></ul>`:''}<div class="two"><button data-a="s">${ic('sfx',26)} Dengar lagi</button>${R.dq?'':`<button data-a="n">${ic('book',26)} Buka nota</button>`}<button data-a="x" class="jump"><span>Sambung main</span></button></div><p class="nv" ${voz()?'hidden':''}>Telefon ini tiada suara Bahasa Melayu.</p></div>`,{s:()=>speak(t),n:()=>nota(R.i,{tutup:dengar}),x:unpz});speak(t)}
 $('bL').innerHTML=ic('sfx',30);$('bL').onclick=dengar;
 /* masa main dan rehat */
 let SES=0,svT=0;try{const o=JSON.parse(localStorage.getItem('kembaraRehat'));if(o&&Date.now()-o.t<3e5)SES=o.s}catch(e){}
