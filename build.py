@@ -54,9 +54,29 @@ def tahun5():
     game = cut(game, "function end(ch){", "/* ===== gelung", s5("tamat.js"))
     return head + s("engine3d.js") + game.replace("/*LV2*/", body)
 
+LAMAN = "https://kembara-masa.pages.dev/"
+
+def pratonton(t, nama, alamat, tajuk, isi):
+    """Kad preview untuk WhatsApp, Telegram, Facebook dan Threads. Tukar v= bila gambar berubah."""
+    img = f"{LAMAN}og/{nama}.jpg?v=1"
+    m = [f'<meta name="description" content="{isi}">'] if 'name="description"' not in t else []
+    m += [f'<meta property="og:{k}" content="{v}">' for k, v in [
+        ("type", "website"), ("site_name", "Kembara Masa"), ("locale", "ms_MY"), ("url", LAMAN + alamat),
+        ("title", tajuk), ("description", isi), ("image", img), ("image:type", "image/jpeg"),
+        ("image:width", "1200"), ("image:height", "630"), ("image:alt", tajuk)]]
+    m += ['<meta name="twitter:card" content="summary_large_image">', f'<link rel="canonical" href="{LAMAN + alamat}">']
+    i = t.index("<title>")
+    return t[:i] + "\n".join(m) + "\n" + t[i:]
+
 if __name__ == "__main__":
+    kad = {"t5": ("Kembara Masa: Sejarah Tahun 5", "25 permainan ikut silibus. Percuma, terus main dalam telefon."),
+           "t6": ("Kembara Masa: Sejarah Tahun 6", "32 permainan ikut silibus. Percuma, terus main dalam telefon."),
+           "utama": ("Kembara Masa: Game Sejarah Tahun 5 dan 6", "57 permainan ikut silibus. Percuma, tak perlu install. Pilih tahun dan terus main.")}
+    (r / "public" / "og").mkdir(parents=True, exist_ok=True)
+    for g in kad:
+        (r / "public" / "og" / f"{g}.jpg").write_bytes((r / "aset" / "og" / f"{g}.jpg").read_bytes())
     for t, f in ((tahun6, "t6"), (tahun5, "t5")):
         (r / "public" / f).mkdir(parents=True, exist_ok=True)
-        (r / "public" / f / "index.html").write_text(t(), encoding="utf-8")
+        (r / "public" / f / "index.html").write_text(pratonton(t(), f, f + "/", *kad[f]), encoding="utf-8")
     fonts = "".join(re.findall(r"@font-face\{.*?\}\n", s("head.html")))
-    (r / "public" / "index.html").write_text(s("utama.html").replace("/*FONT*/", fonts), encoding="utf-8")
+    (r / "public" / "index.html").write_text(pratonton(s("utama.html").replace("/*FONT*/", fonts), "utama", "", *kad["utama"]), encoding="utf-8")
