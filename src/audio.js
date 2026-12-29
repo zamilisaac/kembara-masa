@@ -70,21 +70,32 @@ setInterval(()=>{if(!ac||ac.state!='running'||!trk)return;if(sT<ac.currentTime)s
 const beep=(...f)=>{if(!ac||!vol)return;f.forEach((h,i)=>{const t=ac.currentTime+i*.075;tone(ac,sg,'triangle',h,t,.2,.17);tone(ac,sg,'sine',h*2,t,.13,.05)})};
 const FX={
  step(c,o,b,t){hiss(c,o,b,t,.06,.22,'lowpass',900)},
- coin(c,o,b,t){tone(c,o,'square',988,t,.07,.06);tone(c,o,'square',1319,t+.06,.2,.06)},
+ coin(c,o,b,t){tone(c,o,'square',988,t,.07,.09);tone(c,o,'square',1319,t+.06,.2,.09)},
  pick(c,o,b,t){tone(c,o,'sine',300,t,.13,.2,760)},
  put(c,o,b,t){tone(c,o,'sine',170,t,.16,.35,60);hiss(c,o,b,t,.08,.16,'lowpass',1400);[659,880,1175].forEach((f,i)=>tone(c,o,'triangle',f,t+.07+i*.06,.22,.13))},
- no(c,o,b,t){tone(c,o,'sawtooth',210,t,.14,.1,150);tone(c,o,'sawtooth',160,t+.13,.22,.1,95)},
+ no(c,o,b,t){tone(c,o,'triangle',262,t,.16,.26,196);tone(c,o,'triangle',196,t+.15,.26,.26,131)},
  hurt(c,o,b,t){hiss(c,o,b,t,.2,.3,'lowpass',1600,200);tone(c,o,'square',300,t,.22,.12,70)},
- boom(c,o,b,t){hiss(c,o,b,t,.42,.34,'lowpass',1100,90);tone(c,o,'sine',120,t,.35,.4,34)},
+ boom(c,o,b,t){hiss(c,o,b,t,.42,.25,'lowpass',1100,90);tone(c,o,'sine',120,t,.35,.3,34)},
  zap(c,o,b,t){tone(c,o,'sawtooth',420,t,.32,.07,1500);hiss(c,o,b,t,.32,.09,'bandpass',900,4200)},
  roar(c,o,b,t){tone(c,o,'sawtooth',95,t,.65,.2,48);tone(c,o,'square',101,t,.6,.07,55);hiss(c,o,b,t,.6,.16,'lowpass',600,200)},
  fall(c,o,b,t){tone(c,o,'sine',1500,t,1.1,.05,320)},
  win(c,o,b,t){[523,659,784,1047,784,1047].forEach((f,i)=>{const d=i==5?.6:.16;tone(c,o,'square',f,t+i*.12,d,.07);tone(c,o,'triangle',f/2,t+i*.12,d,.13)});hiss(c,o,b,t+.6,.45,.09,'highpass',5000)},
  lose(c,o,b,t){[392,349,311,247].forEach((f,i)=>tone(c,o,'triangle',f,t+i*.17,.3,.16))},
- up(c,o,b,t){[523,698,880,1047,1397].forEach((f,i)=>tone(c,o,'square',f,t+i*.055,.16,.06))},
+ up(c,o,b,t){[523,698,880,1047,1397].forEach((f,i)=>tone(c,o,'square',f,t+i*.055,.16,.1))},
  tick(c,o,b,t){tone(c,o,'square',1100,t,.04,.05)},
  paper(c,o,b,t){hiss(c,o,b,t,.12,.14,'highpass',2600);hiss(c,o,b,t+.13,.16,.12,'highpass',3400)}};
 Object.assign(FX,{warp(c,o,b,t){hiss(c,o,b,t,.48,.2,'bandpass',300,2600);for(let i=0;i<4;i++)hiss(c,o,b,t+.4+i*.42,.48,.2+i*.05,'bandpass',500+i*400,3000+i*900);tone(c,o,'sawtooth',55,t,2.1,.12,440);tone(c,o,'sine',110,t,2.1,.2,1320);hiss(c,o,b,t+2.1,.5,.3,'lowpass',5000,300)},
  slow(c,o,b,t){tone(c,o,'sine',900,t,.9,.2,90);tone(c,o,'triangle',450,t,.9,.14,45)},rewind(c,o,b,t){for(let i=0;i<7;i++)tone(c,o,'triangle',300+i*130,t+i*.055,.07,.1,500+i*150)},dial(c,o,b,t){for(let i=0;i<3;i++){hiss(c,o,b,t+i*.05,.03,.2,'highpass',2500);tone(c,o,'square',700-i*90,t+i*.05,.03,.06)}}});
 const sfx=n=>{if(ac&&vol&&ac.state=='running')FX[n](ac,sg,nb,ac.currentTime)};
+/* bunyi penemuan: nada naik bagi setiap fakta */
+const chime=n=>{if(!ac||!vol)return;const f=523*Math.pow(2,[0,2,4,7,9,12,14,16][n%8]/12);[1,1.26,1.5,2].forEach((k,i)=>{const t=ac.currentTime+i*.07;tone(ac,sg,'triangle',f*k,t,.34,.19);tone(ac,sg,'sine',f*k*2,t,.22,.06)})};
+/* suasana setiap ragam jelajah */
+const LAGR={jalan:'m2',gelap:'misteri',belayar:'laut',kamera:'pesta',puzzle:'teka',belon:'fly',tv:'arked',dinding:'istana',kampung:'food'};
+const suasana=(m,v)=>{if(!ac||!vol||ac.state!='running')return 2;const t=ac.currentTime,o=sg,b=nb,r=Math.random();
+ if(m=='belayar'){hiss(ac,o,b,t,2.6,.05,'lowpass',v==2?500:700,250);if(r<.3&&v<2)tone(ac,o,'sine',1500,t+.5,.22,.03,1900);return 2.8}
+ if(m=='gelap'){if(v==2){for(let i=0;i<3;i++)tone(ac,o,'sine',300+r*200,t+i*.12,.1,.05,700);return 2.2}if(v==1){tone(ac,o,'sine',1300,t,.09,.07,700);return 1.7+r}for(let i=0;i<4;i++)tone(ac,o,'sine',4100,t+i*.07,.04,.016);return 1.5+r}
+ if(m=='kamera'){if(v==1){hiss(ac,o,b,t,2,.04,'lowpass',600);return 2.2}tone(ac,o,'sine',90,t,.2,.16,60);tone(ac,o,'sine',90,t+.3,.16,.1,60);hiss(ac,o,b,t+.6,.5,.03,'bandpass',900);return 1.2}
+ if(m=='belon'){hiss(ac,o,b,t,2,.03,'bandpass',v==2?400:800,1200);return 2.4}
+ if(m=='jalan'||m=='kampung'){const f=2300+r*700;for(let i=0;i<3;i++)tone(ac,o,'sine',f,t+i*.13,.08,.022,f*1.25);return 2.4+r*2}
+ return 3};
 const duck=on=>{if(ac&&vol==2)mg.gain.setTargetAtTime(on?.35:.95,ac.currentTime,.1)};

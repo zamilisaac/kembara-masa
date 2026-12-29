@@ -8,7 +8,7 @@ function world(i){
  (i==5?[[-13,-2.6],[14,-2.6],[-20.5,9],[20.5,9]]:[[-13,1],[13,3],[-13,8],[13,10]]).forEach((p,j)=>{const o=PR[k[j]]();o.position.set(p[0],0,p[1]);g.add(o)});return WC[i]=g}
 const setWorld=i=>{const w=world(i);if(W==w)return;if(W)scene.remove(W);W=w;scene.add(w);const k=SKY[i],c=skc.getContext('2d'),g=c.createLinearGradient(0,0,0,256);g.addColorStop(0,k[0]);g.addColorStop(.5,k[1]);g.addColorStop(1,k[1]);c.fillStyle=g;c.fillRect(0,0,4,256);skt.needsUpdate=true;cm.color.set(k[2]);cm.emissive.set(k[2]);sun.color.set(k[3]);sun.intensity=k[4]*(i=='hub'?1:.8);hemi.intensity=i=='hub'?.5:.5;scene.fog=new V.Fog(k[1],50,150)};
 const setHero=()=>{const n=S.hero+JSON.stringify(S.up);if(n==hk)return;if(H)scene.remove(H);H=hero(S.hero);scene.add(H);hk=n};
-const clear=()=>{if(R.hr&&H)H.userData.aR.remove(R.hr);if(W)W.visible=true;if(Mg)scene.remove(Mg);Mg=G();scene.add(Mg);guest.forEach(o=>scene.remove(o));guest=[];if(B)scene.remove(B);B=null};
+const clear=()=>{if(R.hr&&H)H.userData.aR.remove(R.hr);if(W)W.visible=true;if(Mg){scene.remove(Mg);lepas(Mg)}Mg=G();scene.add(Mg);guest.forEach(o=>scene.remove(o));guest=[];if(B)scene.remove(B);B=null};
 /* teks 2 baris dalam dunia */
 const tag=(t,bg='#fff',fg='#12292d',h=.85,mx=0)=>{const L=mx?t.split(' ').reduce((a,w)=>{const z=a.length-1;(a[z]+' '+w).trim().length<=mx?a[z]=(a[z]+' '+w).trim():a.push(w);return a},['']).filter(Boolean):t.length>12&&t.includes(' ')?(()=>{const w=t.split(' ');let a='',i=0;while(i<w.length-1&&(a+w[i]).length<t.length/2+1)a+=(a?' ':'')+w[i++];return[a||w[i++],w.slice(i).join(' ')]})():[t];
  const cw=Math.max(...L.map(x=>x.length))*31+50,ch=20+L.length*56,c=mk(cw,ch,g=>{g.fillStyle=bg;const r=20;g.beginPath();g.moveTo(r,0);g.arcTo(cw,0,cw,ch,r);g.arcTo(cw,ch,0,ch,r);g.arcTo(0,ch,0,0,r);g.arcTo(0,0,cw,0,r);g.fill();g.fillStyle=fg;g.textAlign='center';g.textBaseline='middle';L.forEach((x,i)=>{let s=50;do{g.font=s+'px "Titan One",Impact,sans-serif';s-=2}while(g.measureText(x).width>cw-24);g.fillText(x,cw/2,40+i*56)})});
@@ -144,7 +144,8 @@ function choose(p){
  if(R.h<=0)later(2,()=>{sfx('lose');big('Undur masa!');sfx('rewind');{const d=R.dq,e=R.err;later(1.3,()=>{R.err=e;fight(d)})}});
  else if(R.k>=R.n)later(1.1,()=>{R.die=0;$('q').innerHTML='';R.pads.forEach(p=>Mg.remove(p.g));R.pads=[];sfx('win');later(1.4,win)});else later(ok?1.3:2.4,ask)}
 function win(){if(LV[R.i].mini&&MINI[R.i].end)MINI[R.i].end();$('pw').hidden=true;$('ui').className='';
- if(R.dq)return dailyWin();const i=R.i,e=R.err||0;S.clr[i]=1;S.st[i]=Math.max(S.st[i]||0,e<2?3:e<5?2:1);const c=CH[LV[i].ch].l;if(c[c.length-1]==i){save();return end(LV[i].ch)}
+ if(R.dq)return dailyWin();const i=R.i,e=R.err||0;S.clr[i]=1;S.st[i]=Math.max(S.st[i]||0,e<2?3:e<5?2:1);save();const kg=kgCari(i),lj=()=>lanjut(i);return kg>=0?KG.mula(kg,lj):lj()}
+function lanjut(i){const c=CH[LV[i].ch].l;if(c[c.length-1]==i){save();return end(LV[i].ch)}
  S.lv=NXT(i);save();clear();R={ph:'shop',i,t:0,star3:S.st[i]};X=0;Z=7;big('');coinUI();goal('Naik taraf');shop()}
 function shop(){coinUI();const st=R.star3||1,l=LV[R.i];$('big').style.top='13%';big([1,2,3].map(k=>ic(st>=k?'st1':'st0',70)).join(''),st==3?'Sempurna!':st==2?'Bagus!':'Boleh lagi!');goal(l.place);const i=R.i,nx=NXT(i),n=LV[nx];
  bot(`<div class="con">${rvH()||majuH(i)}<button data-a="go" class="jump">${ic('bolt',30)}<span>${n.place}<small>${n.goal}</small></span></button><div class="dock" style="grid-template-columns:1fr 1fr"><button data-a="r">${ic('clk',26)}<i>Main semula</i></button><button data-a="h">${ic('home',26)}<i>Makmal masa</i></button></div></div>`,{...rvF(),go:()=>mulaLevel(nx),r:()=>mulaLevel(i),h:title});rehat()}
@@ -162,7 +163,7 @@ function tick(dt){
  if(p=='warp')warpTick(dt,t);if(p=='title')hubTick(dt,t);if(R.slowT>0&&(R.slowT-=dt)<=0)$('ui').className=(LV[R.i].ch==0||R.i==9)&&p!='mini'?'old':'';if(H.userData.mt>0&&(H.userData.mt-=dt)<=0)mood('n',0);if(H.userData.pk)H.userData.pk.m.rotation.z=-t*3;
  if(R.bigT>0&&(R.bigT-=dt)<=0)big('');
  if(R.wait>0&&(R.wait-=dt)<=0){const f=R.next;R.next=null;f&&f()}
- if(R.ph!=p)return;music(p=='mini'||p=='stamp'&&LV[R.i].mini?lagu(R.i):p=='title'?(R.kd?'kedai':'title'):p=='warp'?'title':p=='boss'?'boss':p=='end'?'end':p=='shop'?['kedai','kedai2'][R.i%2]:p=='album'?'kedai2':'m'+LV[R.i].w);
+ if(R.ph!=p)return;music(p=='jl'?LAGR[R.mj||'jalan']:p=='mini'||p=='stamp'&&LV[R.i].mini?lagu(R.i):p=='title'?(R.kd?'kedai':'title'):p=='warp'?'title':p=='boss'?'boss':p=='end'?'end':p=='shop'?['kedai','kedai2'][R.i%2]:p=='album'?'kedai2':'m'+LV[R.i].w);
  inv-=dt;slow-=dt;shake=Math.max(0,shake-dt);
  let a=0,b=0;if(play){if(joy){a=joy.a;b=joy.b}for(const k in keys)if(KM[k]){a+=KM[k][0];b+=KM[k][1]}const d=Math.hypot(a,b);if(d>1){a/=d;b/=d}}
  const sp=(7+0)*(slow>0?.5:1),k=Math.min(1,dt*11);vx+=(a*sp-vx)*k;vz+=(b*sp-vz)*k;if(play){const mx=R.map?17:10.5;X=Math.max(-mx,Math.min(mx,X+vx*dt));if(p=='mini'){X=Math.max(-6.6,Math.min(6.6,X))}Z=p=='jl'?Z+vz*dt:Math.max(p=='boss'?5:R.map?2.2:2.7,Math.min(R.map?16:13,Z+vz*dt))}

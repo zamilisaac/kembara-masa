@@ -63,7 +63,7 @@ Fakta disusun daripada teks digital Buku Teks Sejarah Tahun 5 SK. Muka surat ada
 | 8.1.5 | Bayang Misteri |
 | 9.1.1 hingga 9.1.3 | Cantum Jata |
 | 9.2.1 hingga 9.2.4 | Studio Bendera |
-| 9.2.5 | Hoki ASEAN |
+| Pengayaan (bukan kod DSKP) | Hoki ASEAN |
 | 9.3.1 hingga 9.3.5 | Berdiri Tegak |
 | 9.4.1 hingga 9.4.4 | Penyelamat Kata |
 | 9.5.1 hingga 9.5.3 | Lebah Raya |
@@ -103,6 +103,13 @@ Setiap level mengajar dahulu sebelum menguji.
 3. **Sendiri**: fakta yang sama muncul semula tanpa petunjuk. Jika silap, ia diajar semula.
 
 Isi nota ada dalam `src/nota.js` (Tahun 6) dan `src5/nota.js` (Tahun 5): `[gambar, label, penerangan]`. Laluan, kad Nota dan pintu ingatan semuanya guna senarai yang sama. `S.nt` menyimpan laluan yang siap, `S.kn` menyimpan tahap setiap fakta (0.5 ajar semula, 1 sudah ditunjuk, 2 ingat sendiri). Jangan guna semula nama medan `R` milik enjin seperti `R.ft` (langkah kaki) atau `R.h` (hati).
+
+## Kampung Harmoni: standard nilai (kod K)
+
+Kod K dalam DSKP (contohnya K10.1.5, K9.2.6) ialah nilai dan kepentingan, bukan fakta. Selepas semua level bagi satu standard siap, orang kampung meminta bantuan dalam situasi harian dan pemain memilih tindakan. Setiap pilihan baik menambah satu benda pada kampung. Tahun 5 ada 37 situasi, Tahun 6 ada 30, satu bagi setiap kod K.
+
+- Kandungan: `src5/nilai.js` dan `src/nilai.js`. Enjin: `src/kampung.js`.
+- Rekod: `S.kh` dalam simpanan sedia ada.
 
 ## Hadiah datang dan trivia
 
